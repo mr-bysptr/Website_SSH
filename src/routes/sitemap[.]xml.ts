@@ -3,14 +3,23 @@ import type {} from "@tanstack/react-start";
 
 import { industries, posts, products, projects, services } from "@/lib/site";
 
-// TODO: replace with your project URL once a project name or custom domain is set.
-const BASE_URL = "";
-
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
-      GET: async () => {
-        const paths: string[] = ["/", "/about", "/services", "/products", "/industries", "/projects", "/certifications", "/blog", "/faq", "/contact"];
+      GET: async ({ request }) => {
+        const origin = new URL(import.meta.env.VITE_SITE_URL || request.url).origin;
+        const paths: string[] = [
+          "/",
+          "/about",
+          "/services",
+          "/products",
+          "/industries",
+          "/projects",
+          "/certifications",
+          "/blog",
+          "/faq",
+          "/contact",
+        ];
         services.forEach((s) => paths.push(`/services/${s.slug}`));
         products.forEach((p) => paths.push(`/products/${p.slug}`));
         industries.forEach((i) => paths.push(`/industries/${i.slug}`));
@@ -20,7 +29,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const urls = paths
           .map(
             (p) =>
-              `  <url><loc>${BASE_URL}${p}</loc><changefreq>weekly</changefreq><priority>${p === "/" ? "1.0" : "0.7"}</priority></url>`,
+              `  <url><loc>${origin}${p}</loc><changefreq>weekly</changefreq><priority>${p === "/" ? "1.0" : "0.7"}</priority></url>`,
           )
           .join("\n");
 

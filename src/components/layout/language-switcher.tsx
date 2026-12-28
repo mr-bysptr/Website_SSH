@@ -14,15 +14,18 @@ export function LanguageSwitcher({ className, showIcon = true }: LanguageSwitche
     <div
       className={cn(
         "inline-flex items-center gap-1 rounded-full border border-border/80 bg-muted/60 p-1 text-xs font-semibold shadow-inner transition-colors",
-        className
+        className,
       )}
       role="radiogroup"
       aria-label="Language selection"
     >
       {showIcon && (
-        <Globe className="ml-1.5 h-3.5 w-3.5 text-muted-foreground transition-colors shrink-0" aria-hidden="true" />
+        <Globe
+          className="ml-1.5 h-3.5 w-3.5 text-muted-foreground transition-colors shrink-0"
+          aria-hidden="true"
+        />
       )}
-      
+
       <button
         type="button"
         role="radio"
@@ -32,13 +35,15 @@ export function LanguageSwitcher({ className, showIcon = true }: LanguageSwitche
           "relative inline-flex items-center justify-center rounded-full px-2.5 py-1 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary",
           language === "id"
             ? "bg-primary text-primary-foreground font-bold shadow-sm"
-            : "text-foreground/70 hover:text-foreground hover:bg-background/50"
+            : "text-foreground/70 hover:text-foreground hover:bg-background/50",
         )}
       >
         <span>ID</span>
       </button>
 
-      <span className="text-border text-xs select-none" aria-hidden="true">|</span>
+      <span className="text-border text-xs select-none" aria-hidden="true">
+        |
+      </span>
 
       <button
         type="button"
@@ -49,7 +54,7 @@ export function LanguageSwitcher({ className, showIcon = true }: LanguageSwitche
           "relative inline-flex items-center justify-center rounded-full px-2.5 py-1 transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary",
           language === "en"
             ? "bg-primary text-primary-foreground font-bold shadow-sm"
-            : "text-foreground/70 hover:text-foreground hover:bg-background/50"
+            : "text-foreground/70 hover:text-foreground hover:bg-background/50",
         )}
       >
         <span>EN</span>

@@ -34,7 +34,9 @@ export function TestimonialSlider() {
                 </blockquote>
                 <figcaption className="mt-6 border-t border-border pt-4">
                   <p className="font-heading text-sm font-bold text-foreground">{t.author}</p>
-                  <p className="text-xs uppercase tracking-wider text-muted-foreground">{t.company}</p>
+                  <p className="text-xs uppercase tracking-wider text-muted-foreground">
+                    {t.company}
+                  </p>
                 </figcaption>
               </figure>
             </div>

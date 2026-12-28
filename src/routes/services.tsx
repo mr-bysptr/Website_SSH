@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { Outlet, useChildMatches, createFileRoute } from "@tanstack/react-router";
 
 import { CTABanner } from "@/components/site/cta-banner";
 import { PageHero, SectionHeading } from "@/components/site/page-hero";
@@ -11,13 +11,17 @@ export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
       { title: `Industrial Safety Services — ${site.name}` },
-      { name: "description", content: "H2S standby, confined space entry, gas detector rental, sales and calibration across Indonesia." },
+      {
+        name: "description",
+        content:
+          "H2S standby, confined space entry, gas detector rental, sales and calibration across Indonesia.",
+      },
       { property: "og:title", content: `Services — ${site.name}` },
-      { property: "og:url", content: "/services" },
     ],
-    links: [{ rel: "canonical", href: "/services" }],
   }),
-  component: ServicesIndex,
+  component: function ListOrDetail() {
+    return useChildMatches().length ? <Outlet /> : <ServicesIndex />;
+  },
 });
 
 function ServicesIndex() {
@@ -28,10 +32,13 @@ function ServicesIndex() {
     <>
       <PageHero
         eyebrow={t("Layanan Kami", "Services")}
-        title={t("Keselamatan industri terpadu, disampaikan secara menyeluruh.", "Turnkey industrial safety, delivered end to end.")}
+        title={t(
+          "Keselamatan industri terpadu, disampaikan secara menyeluruh.",
+          "Turnkey industrial safety, delivered end to end.",
+        )}
         description={t(
           "Layanan spesialis yang dirancang untuk operator minyak & gas, petrokimia, pertambangan, dan maritim — dimobilisasi dalam 24 jam.",
-          "Five specialist service lines designed for oil & gas, petrochemical, mining and marine operators — mobilised in 24 hours."
+          "Five specialist service lines designed for oil & gas, petrochemical, mining and marine operators — mobilised in 24 hours.",
         )}
         breadcrumbs={[{ label: t("Layanan", "Services") }]}
         image={img.h2sService}
@@ -47,7 +54,7 @@ function ServicesIndex() {
           title={t("Sewa & Penjualan Deteksi Gas.", "Rental & retail gas detection.")}
           description={t(
             "Jelajahi katalog deteksi portabel dan tetap lengkap kami — Industrial Scientific dan Gastron — tersedia untuk disewa atau dibeli, terkalibrasi dan siap digunakan.",
-            "Explore our full portable and fixed detection catalogue — Industrial Scientific and Gastron — available for rent or purchase, calibrated and ready to deploy."
+            "Explore our full portable and fixed detection catalogue — Industrial Scientific and Gastron — available for rent or purchase, calibrated and ready to deploy.",
           )}
           className="mt-16"
         />

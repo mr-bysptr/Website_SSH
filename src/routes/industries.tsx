@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { Outlet, useChildMatches, createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
 import { CTABanner } from "@/components/site/cta-banner";
@@ -19,13 +19,17 @@ export const Route = createFileRoute("/industries")({
   head: () => ({
     meta: [
       { title: `Industries We Serve — ${site.name}` },
-      { name: "description", content: "Industrial safety programs for oil & gas, petrochemical, mining, marine, manufacturing, construction and energy operators across Indonesia." },
+      {
+        name: "description",
+        content:
+          "Industrial safety programs for oil & gas, petrochemical, mining, marine, manufacturing, construction and energy operators across Indonesia.",
+      },
       { property: "og:title", content: `Industries — ${site.name}` },
-      { property: "og:url", content: "/industries" },
     ],
-    links: [{ rel: "canonical", href: "/industries" }],
   }),
-  component: IndustriesIndex,
+  component: function ListOrDetail() {
+    return useChildMatches().length ? <Outlet /> : <IndustriesIndex />;
+  },
 });
 
 function IndustriesIndex() {
@@ -36,10 +40,13 @@ function IndustriesIndex() {
     <>
       <PageHero
         eyebrow={t("Sektor Industri", "Industries")}
-        title={t("Program keselamatan spesialis untuk tujuh sektor industri berrisiko tinggi.", "Specialist safety programs for seven high-hazard sectors.")}
+        title={t(
+          "Program keselamatan spesialis untuk tujuh sektor industri berisiko tinggi.",
+          "Specialist safety programs for seven high-hazard sectors.",
+        )}
         description={t(
           "Setiap industri memiliki profil atmosfer, ruang terbatas, dan regulasi tersendiri. Layanan kami disesuaikan untuk memenuhi kebutuhan tersebut.",
-          "Every industry has its own atmosphere, entry and regulatory profile. Our services flex to match."
+          "Every industry has its own atmosphere, entry and regulatory profile. Our services flex to match.",
         )}
         breadcrumbs={[{ label: t("Sektor Industri", "Industries") }]}
         image={img.hero}
@@ -55,7 +62,8 @@ function IndustriesIndex() {
                 <h3 className="font-heading text-xl font-bold text-foreground">{i.name}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{i.short}</p>
                 <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-primary">
-                  {t("Jelajahi program", "Explore programs")} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+                  {t("Jelajahi program", "Explore programs")}{" "}
+                  <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
                 </span>
               </DialogTrigger>
 
@@ -65,17 +73,20 @@ function IndustriesIndex() {
                     <i.icon className="h-6 w-6" />
                   </div>
                   <DialogTitle className="text-2xl font-bold">{i.name}</DialogTitle>
-                  <DialogDescription className="text-base mt-2">
-                    {i.short}
-                  </DialogDescription>
+                  <DialogDescription className="text-base mt-2">{i.short}</DialogDescription>
                 </DialogHeader>
 
                 <div className="mt-6 grid gap-6 sm:grid-cols-2">
                   <div>
-                    <h4 className="font-semibold text-foreground">{t("Tantangan", "Challenges")}</h4>
+                    <h4 className="font-semibold text-foreground">
+                      {t("Tantangan", "Challenges")}
+                    </h4>
                     <ul className="mt-3 space-y-2">
                       {i.challenges.map((challenge, idx) => (
-                        <li key={idx} className="flex items-start gap-2 text-sm text-muted-foreground">
+                        <li
+                          key={idx}
+                          className="flex items-start gap-2 text-sm text-muted-foreground"
+                        >
                           <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-destructive" />
                           <span>{challenge}</span>
                         </li>
@@ -83,10 +94,15 @@ function IndustriesIndex() {
                     </ul>
                   </div>
                   <div>
-                    <h4 className="font-semibold text-foreground">{t("Solusi Kami", "Our Solutions")}</h4>
+                    <h4 className="font-semibold text-foreground">
+                      {t("Solusi Kami", "Our Solutions")}
+                    </h4>
                     <ul className="mt-3 space-y-2">
                       {i.solutions.map((solution, idx) => (
-                        <li key={idx} className="flex items-start gap-2 text-sm text-muted-foreground">
+                        <li
+                          key={idx}
+                          className="flex items-start gap-2 text-sm text-muted-foreground"
+                        >
                           <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                           <span>{solution}</span>
                         </li>
@@ -94,6 +110,13 @@ function IndustriesIndex() {
                     </ul>
                   </div>
                 </div>
+                <Link
+                  to="/industries/$slug"
+                  params={{ slug: i.slug }}
+                  className="inline-flex items-center gap-2 font-semibold text-primary hover:underline"
+                >
+                  {t("Lihat detail lengkap", "View full details")} <ArrowRight className="size-4" />
+                </Link>
               </DialogContent>
             </Dialog>
           ))}

@@ -1,3 +1,5 @@
+import { useLanguage } from "@/lib/language-context";
+import { getLocalizedServices } from "@/lib/site";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 
@@ -12,9 +14,10 @@ export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }) => {
     const service = services.find((s) => s.slug === params.slug);
     if (!service) throw notFound();
-    return { service };
+    const { icon: _icon, ...data } = service;
+    return { service: data };
   },
-  head: ({ loaderData, params }) => {
+  head: ({ loaderData }) => {
     if (!loaderData) {
       return { meta: [{ title: "Service not found" }, { name: "robots", content: "noindex" }] };
     }
@@ -26,9 +29,7 @@ export const Route = createFileRoute("/services/$slug")({
         { property: "og:title", content: `${s.title} — ${site.name}` },
         { property: "og:description", content: s.short },
         { property: "og:type", content: "website" },
-        { property: "og:url", content: `/services/${params.slug}` },
       ],
-      links: [{ rel: "canonical", href: `/services/${params.slug}` }],
       scripts: [
         {
           type: "application/ld+json",
@@ -45,37 +46,61 @@ export const Route = createFileRoute("/services/$slug")({
     };
   },
   component: ServiceDetail,
-  notFoundComponent: () => (
-    <div className="container-page py-24 text-center">
-      <h1 className="font-heading text-3xl font-bold">Service not found</h1>
-      <Link to="/services" className="mt-4 inline-block text-primary">View all services</Link>
-    </div>
-  ),
+  notFoundComponent: function MissingDetail() {
+    const { t } = useLanguage();
+    return (
+      <div className="container-page py-24 text-center">
+        <h1 className="font-heading text-3xl font-bold">
+          {t("Layanan tidak ditemukan", "Service not found")}
+        </h1>
+        <Link to="/services" className="mt-4 inline-block text-primary">
+          {t("Semua layanan", "View all services")}
+        </Link>
+      </div>
+    );
+  },
 });
 
 function ServiceDetail() {
-  const { service } = Route.useLoaderData();
+  const { t, language } = useLanguage();
+  const { service: original } = Route.useLoaderData();
+  const options = getLocalizedServices(language);
+  const service = options.find((s) => s.slug === original.slug) ?? original;
   return (
     <>
       <PageHero
-        eyebrow="Service"
+        eyebrow={t("Layanan", "Service")}
         title={service.title}
         description={service.short}
-        breadcrumbs={[{ label: "Services", to: "/services" }, { label: service.title }]}
+        breadcrumbs={[
+          { label: t("Layanan", "Services"), to: "/services" },
+          { label: service.title },
+        ]}
         image={resolveImg(service.image)}
       />
 
       <section className="container-page py-16 md:py-24">
-        <div className="grid gap-12 lg:grid-cols-[1.4fr,1fr]">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <div>
-            <SectionHeading eyebrow="Overview" title={`${service.title.split(" ")[0]} — how we deliver it.`} />
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">{service.overview}</p>
+            <SectionHeading
+              eyebrow={t("Gambaran umum", "Overview")}
+              title={t("Pelaksanaan layanan", "Service delivery")}
+            />
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+              {service.overview}
+            </p>
 
             <div className="mt-12">
-              <SectionHeading eyebrow="Benefits" title="Why operators choose us for this scope." />
+              <SectionHeading
+                eyebrow={t("Manfaat", "Benefits")}
+                title={t("Alasan operator memilih kami", "Why operators choose us for this scope.")}
+              />
               <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                 {service.benefits.map((b: string) => (
-                  <li key={b} className="flex items-start gap-3 rounded-lg border border-border bg-surface p-4">
+                  <li
+                    key={b}
+                    className="flex items-start gap-3 rounded-lg border border-border bg-surface p-4"
+                  >
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                     <span className="text-sm text-foreground/80">{b}</span>
                   </li>
@@ -84,11 +109,16 @@ function ServiceDetail() {
             </div>
 
             <div className="mt-12">
-              <SectionHeading eyebrow="Scope of work" title="Included in a standard engagement." />
+              <SectionHeading
+                eyebrow={t("Lingkup pekerjaan", "Scope of work")}
+                title={t("Cakupan layanan standar", "Included in a standard engagement.")}
+              />
               <ul className="mt-6 divide-y divide-border rounded-xl border border-border bg-surface">
                 {service.scope.map((item: string, i: number) => (
                   <li key={item} className="flex items-start gap-4 p-4">
-                    <span className="font-heading text-sm font-bold text-primary">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-heading text-sm font-bold text-primary">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
                     <span className="text-sm text-foreground/80">{item}</span>
                   </li>
                 ))}
@@ -96,8 +126,11 @@ function ServiceDetail() {
             </div>
 
             <div className="mt-12">
-              <SectionHeading eyebrow="Process" title="Five-step delivery." />
-              <ol className="mt-6 grid gap-4 md:grid-cols-5">
+              <SectionHeading
+                eyebrow={t("Proses", "Process")}
+                title={t("Tahapan kerja", "How we work.")}
+              />
+              <ol className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 {service.process.map((p: { title: string; body: string }, i: number) => (
                   <li key={p.title} className="rounded-xl border border-border bg-surface p-4">
                     <div className="font-heading text-2xl font-bold text-primary">0{i + 1}</div>
@@ -109,10 +142,16 @@ function ServiceDetail() {
             </div>
 
             <div className="mt-12">
-              <SectionHeading eyebrow="Equipment & team" title="What we bring to site." />
+              <SectionHeading
+                eyebrow={t("Peralatan dan tim", "Equipment & team")}
+                title={t("Perlengkapan di lokasi", "What we bring to site.")}
+              />
               <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                 {service.equipment.map((e: string) => (
-                  <li key={e} className="flex items-start gap-2 rounded-lg bg-muted/50 p-3 text-sm text-foreground/80">
+                  <li
+                    key={e}
+                    className="flex items-start gap-2 rounded-lg bg-muted/50 p-3 text-sm text-foreground/80"
+                  >
                     <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                     {e}
                   </li>
@@ -121,7 +160,7 @@ function ServiceDetail() {
             </div>
 
             <div className="mt-12">
-              <SectionHeading eyebrow="FAQ" title="Common questions." />
+              <SectionHeading eyebrow="FAQ" title={t("Pertanyaan umum", "Common questions.")} />
               <div className="mt-4">
                 <FaqAccordion items={service.faqs} />
               </div>
@@ -129,11 +168,13 @@ function ServiceDetail() {
           </div>
 
           <aside className="lg:sticky lg:top-28 lg:self-start">
-            <InquiryForm defaultService={service.title} />
+            <InquiryForm key={original.slug} defaultService={original.title} />
             <div className="mt-6 rounded-xl border border-border bg-surface p-6">
-              <p className="font-heading text-sm font-bold uppercase tracking-wider text-primary">Other services</p>
+              <p className="font-heading text-sm font-bold uppercase tracking-wider text-primary">
+                {t("Layanan lainnya", "Other services")}
+              </p>
               <ul className="mt-3 space-y-2 text-sm">
-                {services
+                {options
                   .filter((s) => s.slug !== service.slug)
                   .map((s) => (
                     <li key={s.slug}>

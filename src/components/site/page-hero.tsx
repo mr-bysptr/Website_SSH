@@ -9,7 +9,11 @@ export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: 
     <nav aria-label="Breadcrumb" className={cn("text-sm", className)}>
       <ol className="flex flex-wrap items-center gap-1.5 text-muted-foreground">
         <li className="flex items-center gap-1.5">
-          <Link to="/" className="inline-flex items-center gap-1 hover:text-foreground" aria-label="Home">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-1 hover:text-foreground"
+            aria-label="Home"
+          >
             <Home className="h-3.5 w-3.5" />
           </Link>
         </li>
@@ -17,7 +21,11 @@ export function Breadcrumbs({ items, className }: { items: Crumb[]; className?: 
           <li key={i} className="flex items-center gap-1.5">
             <ChevronRight className="h-3.5 w-3.5 opacity-50" />
             {item.to && i < items.length - 1 ? (
-              <Link to={item.to as never} params={item.params as never} className="hover:text-foreground">
+              <Link
+                to={item.to as never}
+                params={item.params as never}
+                className="hover:text-foreground"
+              >
                 {item.label}
               </Link>
             ) : (
@@ -60,25 +68,33 @@ export function PageHero({
           <div className="absolute inset-0 bg-gradient-to-b from-secondary/60 via-secondary/75 to-secondary/90" />
         </>
       )}
+      <div className="absolute inset-0 opacity-30 grid-pattern" aria-hidden />
       <div
-        className="absolute inset-0 opacity-30 grid-pattern"
-        aria-hidden
-      />
-      <div className={cn("container-page relative py-14 md:py-20", align === "center" && "text-center")}>
+        className={cn(
+          "container-page relative py-14 md:py-20",
+          align === "center" && "text-center",
+        )}
+      >
         {breadcrumbs && (
           <Breadcrumbs
             items={breadcrumbs}
-            className={cn("mb-6 [&_a]:text-white/60 [&_span]:text-white [&_svg]:text-white/50", align === "center" && "justify-center [&_ol]:justify-center")}
+            className={cn(
+              "mb-6 [&_a]:text-white/60 [&_span]:text-white [&_svg]:text-white/50",
+              align === "center" && "justify-center [&_ol]:justify-center",
+            )}
           />
         )}
-        {eyebrow && (
-          <span className="eyebrow text-white/90">{eyebrow}</span>
-        )}
+        {eyebrow && <span className="eyebrow text-white/90">{eyebrow}</span>}
         <h1 className="mt-3 max-w-4xl font-heading text-3xl font-bold leading-tight md:text-5xl">
           {title}
         </h1>
         {description && (
-          <p className={cn("mt-4 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg", align === "center" && "mx-auto")}>
+          <p
+            className={cn(
+              "mt-4 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg",
+              align === "center" && "mx-auto",
+            )}
+          >
             {description}
           </p>
         )}

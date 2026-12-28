@@ -1,3 +1,4 @@
+import { productTerm, productText } from "./product-id";
 import {
   ShieldCheck,
   Wind,
@@ -38,10 +39,7 @@ export function buildWhatsAppUrl(message: string) {
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
 }
 
-export function buildEmailUrl(
-  subject = `Permintaan Informasi — ${site.name}`,
-  body = "",
-) {
+export function buildEmailUrl(subject = `Permintaan Informasi — ${site.name}`, body = "") {
   return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
@@ -108,7 +106,8 @@ export const industries: Industry[] = [
     slug: "oil-gas",
     name: "Oil & Gas",
     icon: Fuel,
-    short: "Upstream, midstream and downstream operators trust us for H2S and confined-space coverage on rigs, tanks and pipelines.",
+    short:
+      "Upstream, midstream and downstream operators trust us for H2S and confined-space coverage on rigs, tanks and pipelines.",
     challenges: [
       "High H2S and volatile hydrocarbon exposure",
       "Tank cleaning and vessel entry with tight schedules",
@@ -188,7 +187,8 @@ export const industries: Industry[] = [
     slug: "construction",
     name: "Construction",
     icon: Hammer,
-    short: "Excavations, tunnels and utility works secured with atmosphere monitoring and standby rescue.",
+    short:
+      "Excavations, tunnels and utility works secured with atmosphere monitoring and standby rescue.",
     challenges: [
       "Underground utility vaults and manholes",
       "Sewer and drainage tie-ins",
@@ -223,214 +223,244 @@ export const services: Service[] = [
     slug: "gas-detection-system",
     title: "Gas Detection System",
     short: "Design, supply, and installation of fixed and portable gas detection systems.",
-    overview: "We provide comprehensive gas detection solutions tailored to your operational needs. Our systems ensure early warning for toxic and combustible gases to protect personnel and critical assets across industrial sites.",
+    overview:
+      "We provide comprehensive gas detection solutions tailored to your operational needs. Our systems ensure early warning for toxic and combustible gases to protect personnel and critical assets across industrial sites.",
     icon: ShieldCheck,
     image: "/img/hero-refinery.webp",
     benefits: [
       "Custom-engineered detection layouts for optimal coverage",
       "Integration with existing plant safety systems",
       "High reliability in harsh and hazardous environments",
-      "Compliance with international safety standards"
+      "Compliance with international safety standards",
     ],
     scope: [
       "Site survey and hazard assessment",
       "System design and engineering",
       "Equipment supply and installation",
-      "Testing, commissioning, and handover"
+      "Testing, commissioning, and handover",
     ],
     process: [
       { title: "Assess", body: "Evaluate site hazards and determine detector placements." },
       { title: "Design", body: "Engineer a custom fixed or portable detection solution." },
       { title: "Install", body: "Deploy and securely integrate the detection equipment." },
-      { title: "Commission", body: "Test all alarms and sensors prior to handover." }
+      { title: "Commission", body: "Test all alarms and sensors prior to handover." },
     ],
     equipment: [
       "Fixed Gas Transmitters (LEL, Toxic, O2)",
       "Controllers and Alarm Panels",
       "Portable Multi-Gas Detectors",
-      "Audible and Visual Alarm Beacons"
+      "Audible and Visual Alarm Beacons",
     ],
     faqs: [
-      { q: "Do you design custom systems?", a: "Yes, our engineers design layouts based on your specific site hazards and structural constraints." },
-      { q: "What brands do you support?", a: "We work with top-tier brands like Industrial Scientific, Dräger, MSA, and Gastron." }
-    ]
+      {
+        q: "Do you design custom systems?",
+        a: "Yes, our engineers design layouts based on your specific site hazards and structural constraints.",
+      },
+      {
+        q: "What brands do you support?",
+        a: "We work with top-tier brands like Industrial Scientific, Dräger, MSA, and Gastron.",
+      },
+    ],
   },
   {
     slug: "gas-monitoring-system",
     title: "Gas Monitoring System",
     short: "Real-time atmospheric monitoring solutions for continuous environmental safety.",
-    overview: "Continuous gas monitoring is crucial for proactive safety. We offer advanced monitoring solutions equipped with data logging, wireless telemetry, and central control stations to keep you informed of your site's atmospheric conditions 24/7.",
+    overview:
+      "Continuous gas monitoring is crucial for proactive safety. We offer advanced monitoring solutions equipped with data logging, wireless telemetry, and central control stations to keep you informed of your site's atmospheric conditions 24/7.",
     icon: Activity,
     image: "/img/confined-space.webp",
     benefits: [
       "Real-time visibility into site-wide gas readings",
       "Wireless telemetry for rapid remote deployment",
       "Comprehensive data logging for compliance and auditing",
-      "Automated alerts to safety managers"
+      "Automated alerts to safety managers",
     ],
     scope: [
       "Deployment of wireless area monitors",
       "Setup of central monitoring software and dashboards",
       "Network configuration for telemetry",
-      "Training for control room operators"
+      "Training for control room operators",
     ],
     process: [
       { title: "Plan", body: "Identify critical zones requiring continuous monitoring." },
       { title: "Setup", body: "Deploy wireless monitors and establish network connections." },
       { title: "Connect", body: "Integrate data feeds into a central dashboard." },
-      { title: "Monitor", body: "Provide ongoing data logging and real-time alerts." }
+      { title: "Monitor", body: "Provide ongoing data logging and real-time alerts." },
     ],
     equipment: [
       "Wireless Area Monitors (e.g., Radius BZ1)",
       "Central Monitoring Software (iNet Now)",
       "Signal Repeaters and Gateways",
-      "Cloud-based Data Loggers"
+      "Cloud-based Data Loggers",
     ],
     faqs: [
-      { q: "Can we monitor the data remotely?", a: "Yes, our cloud-connected solutions allow safety managers to view real-time data from anywhere." }
-    ]
+      {
+        q: "Can we monitor the data remotely?",
+        a: "Yes, our cloud-connected solutions allow safety managers to view real-time data from anywhere.",
+      },
+    ],
   },
   {
     slug: "calibration-maintenance",
     title: "Calibration & Maintenance",
     short: "Certified calibration, bump testing, and lifecycle maintenance for gas detectors.",
-    overview: "A detector is only reliable if properly maintained. Our certified technicians provide routine calibration, sensor replacement, and full maintenance for your fixed and portable gas detection fleets, ensuring they respond accurately when it matters most.",
+    overview:
+      "A detector is only reliable if properly maintained. Our certified technicians provide routine calibration, sensor replacement, and full maintenance for your fixed and portable gas detection fleets, ensuring they respond accurately when it matters most.",
     icon: Wrench,
     image: "/img/calibration-lab.webp",
     benefits: [
       "Traceable calibration to recognized standards",
       "Use of certified OEM gas mixtures",
       "Flexible options: on-site service or workshop repair",
-      "Digital certificates and fleet management reporting"
+      "Digital certificates and fleet management reporting",
     ],
     scope: [
       "Bump testing and full span calibration",
       "Sensor diagnostics and replacement",
       "Firmware updates and configuration",
-      "Certificate issuance and record keeping"
+      "Certificate issuance and record keeping",
     ],
     process: [
       { title: "Diagnose", body: "Function check and sensor life evaluation." },
       { title: "Calibrate", body: "Span calibration with traceable gas mixtures." },
       { title: "Repair", body: "Replacement of depleted sensors or damaged parts." },
-      { title: "Certify", body: "Issue digital calibration certificates for compliance." }
+      { title: "Certify", body: "Issue digital calibration certificates for compliance." },
     ],
     equipment: [
       "Certified Calibration Gas Cylinders",
       "OEM Docking Stations",
       "Digital Flow Regulators",
-      "Diagnostic Software Tools"
+      "Diagnostic Software Tools",
     ],
     faqs: [
-      { q: "How long does calibration take?", a: "Workshop turnaround is typically 24-48 hours. On-site calibration can be done the same day." },
-      { q: "Do you service third-party equipment?", a: "Yes, we are equipped to calibrate and maintain major brands including Industrial Scientific, MSA, and Dräger." }
-    ]
+      {
+        q: "How long does calibration take?",
+        a: "Workshop turnaround is typically 24-48 hours. On-site calibration can be done the same day.",
+      },
+      {
+        q: "Do you service third-party equipment?",
+        a: "Yes, we are equipped to calibrate and maintain major brands including Industrial Scientific, MSA, and Dräger.",
+      },
+    ],
   },
   {
     slug: "h2s-safety-services",
     title: "H2S Safety Services",
     short: "Hydrogen sulfide standby, monitoring, and emergency response for high-risk operations.",
-    overview: "Hydrogen sulfide (H2S) is a highly toxic, colorless gas. Our specialized H2S safety services provide trained safety technicians, continuous monitoring, and comprehensive breathing air systems to protect your crew during critical drilling and turnaround operations.",
+    overview:
+      "Hydrogen sulfide (H2S) is a highly toxic, colorless gas. Our specialized H2S safety services provide trained safety technicians, continuous monitoring, and comprehensive breathing air systems to protect your crew during critical drilling and turnaround operations.",
     icon: Wind,
     image: "/img/h2s-service.webp",
     benefits: [
       "Expert H2S technicians available 24/7",
       "Continuous atmospheric monitoring",
       "Provision of complete breathing air cascade systems",
-      "Documented emergency response plans (ERP)"
+      "Documented emergency response plans (ERP)",
     ],
     scope: [
       "Site H2S risk assessment",
       "Deployment of safety technicians",
       "Setup of breathing air cascade systems and SCBAs",
-      "Emergency rescue standby and drills"
+      "Emergency rescue standby and drills",
     ],
     process: [
       { title: "Assess", body: "Evaluate site hazards and prepare H2S ERP." },
       { title: "Mobilize", body: "Deploy trained technicians and breathing air equipment." },
       { title: "Monitor", body: "Continuous atmospheric monitoring and crew supervision." },
-      { title: "Respond", body: "Immediate action and rescue in case of gas release." }
+      { title: "Respond", body: "Immediate action and rescue in case of gas release." },
     ],
     equipment: [
       "SCBA and Escape Sets (EEBD)",
       "High-Pressure Cascade Air Systems",
       "Portable Multi-Gas Detectors",
-      "Wind Socks and Safety Signage"
+      "Wind Socks and Safety Signage",
     ],
     faqs: [
-      { q: "Are your technicians certified?", a: "Yes, all our H2S safety technicians hold valid certifications and undergo regular emergency drills." }
-    ]
+      {
+        q: "Are your technicians certified?",
+        a: "Yes, all our H2S safety technicians hold valid certifications and undergo regular emergency drills.",
+      },
+    ],
   },
   {
     slug: "tank-cleaning-cse",
     title: "Tank Cleaning & Confined Space",
     short: "Turnkey confined space entry (CSE) and safe tank cleaning with rescue standby.",
-    overview: "Confined space entry is one of the most hazardous industrial activities. We provide complete CSE solutions including permit-to-work management, continuous ventilation, atmospheric testing, and highly trained rescue standby teams to ensure safe tank cleaning and maintenance.",
+    overview:
+      "Confined space entry is one of the most hazardous industrial activities. We provide complete CSE solutions including permit-to-work management, continuous ventilation, atmospheric testing, and highly trained rescue standby teams to ensure safe tank cleaning and maintenance.",
     icon: HardHat,
     image: "/img/confined-space.webp",
     benefits: [
       "Strict adherence to OSHA and Permenaker CSE standards",
       "Pre-entry and continuous atmospheric testing",
       "Trained confined space attendants and entry supervisors",
-      "Fully equipped vertical rescue standby teams"
+      "Fully equipped vertical rescue standby teams",
     ],
     scope: [
       "Permit-to-work issuance and hazard isolation",
       "Forced ventilation and gas testing",
       "Supervision of tank cleaning personnel",
-      "Standby confined space rescue"
+      "Standby confined space rescue",
     ],
     process: [
       { title: "Plan", body: "Develop JSA and rescue plans for the specific space." },
       { title: "Isolate", body: "Perform LOTO and initiate forced ventilation." },
       { title: "Test", body: "Verify safe atmospheric conditions before entry." },
-      { title: "Execute", body: "Provide continuous attendant monitoring during work." }
+      { title: "Execute", body: "Provide continuous attendant monitoring during work." },
     ],
     equipment: [
       "Tripods, Davit Arms, and Winches",
       "Explosion-proof Blowers and Ducting",
       "Full-body Harnesses and SRLs",
-      "Multi-gas Sample Pumps"
+      "Multi-gas Sample Pumps",
     ],
     faqs: [
-      { q: "Do you provide the rescue team?", a: "Yes, our service includes a fully equipped, trained standby rescue team ready for immediate extraction." }
-    ]
+      {
+        q: "Do you provide the rescue team?",
+        a: "Yes, our service includes a fully equipped, trained standby rescue team ready for immediate extraction.",
+      },
+    ],
   },
   {
     slug: "fire-alarm-system",
     title: "Fire & Alarm System",
     short: "Installation and maintenance of advanced fire detection and suppression systems.",
-    overview: "Early detection of fire is critical to minimizing damage and saving lives. We provide end-to-end fire alarm system solutions, from initial layout design and equipment installation to routine testing and integration with existing safety infrastructure.",
+    overview:
+      "Early detection of fire is critical to minimizing damage and saving lives. We provide end-to-end fire alarm system solutions, from initial layout design and equipment installation to routine testing and integration with existing safety infrastructure.",
     icon: Flame,
     image: "/img/hero-refinery.webp",
     benefits: [
       "Rapid detection of smoke, heat, and flames",
       "Compliance with NFPA and local fire safety codes",
       "Seamless integration with gas detection and shutdown systems",
-      "Scalable solutions for small facilities to large plants"
+      "Scalable solutions for small facilities to large plants",
     ],
     scope: [
       "Fire risk assessment and system design",
       "Installation of smoke, heat, and flame detectors",
       "Configuration of fire alarm control panels",
-      "Periodic maintenance and alarm testing"
+      "Periodic maintenance and alarm testing",
     ],
     process: [
       { title: "Design", body: "Map out detector placements according to fire codes." },
       { title: "Install", body: "Mount detectors, pull cables, and set up panels." },
       { title: "Integrate", body: "Link fire alarms with broader plant safety systems." },
-      { title: "Maintain", body: "Conduct periodic testing to ensure system readiness." }
+      { title: "Maintain", body: "Conduct periodic testing to ensure system readiness." },
     ],
     equipment: [
       "Addressable Fire Alarm Panels",
       "Optical Smoke and Heat Detectors",
       "Triple IR (IR3) Flame Detectors",
-      "Manual Call Points and Sirens"
+      "Manual Call Points and Sirens",
     ],
     faqs: [
-      { q: "Can your fire alarms integrate with gas detectors?", a: "Yes, we often integrate fire and gas (F&G) systems into a unified safety control panel." }
-    ]
-  }
+      {
+        q: "Can your fire alarms integrate with gas detectors?",
+        a: "Yes, we often integrate fire and gas (F&G) systems into a unified safety control panel.",
+      },
+    ],
+  },
 ];
 
 export const products: Product[] = [
@@ -450,7 +480,7 @@ export const products: Product[] = [
       "Man-down alarm and dedicated panic button",
       "Wi-Fi, cellular, and satellite connectivity options",
       "IP68 water and dust resistant",
-      "Compatible with DSX Docking Station"
+      "Compatible with DSX Docking Station",
     ],
     specs: [
       { label: "Dimensions", value: "104 x 58 x 36 mm" },
@@ -458,8 +488,8 @@ export const products: Product[] = [
       { label: "Sensors", value: "Catalytic Bead, Electrochemical, PID" },
       { label: "Ingress Protection", value: "IP68" },
       { label: "Battery", value: "Rechargeable Li-ion (up to 36 hours)" },
-      { label: "Display", value: "Backlit LCD" }
-    ]
+      { label: "Display", value: "Backlit LCD" },
+    ],
   },
   {
     slug: "ventis-mx4",
@@ -475,15 +505,15 @@ export const products: Product[] = [
       "Rugged and durable polycarbonate housing",
       "Compatible with DSX Docking Station and iNet",
       "Audible, visual, and vibrating alarms",
-      "Available with or without integral pump"
+      "Available with or without integral pump",
     ],
     specs: [
       { label: "Dimensions", value: "103 x 58 x 30 mm" },
       { label: "Weight", value: "182 g" },
       { label: "Sensors", value: "1-4 gases" },
       { label: "Battery", value: "Rechargeable Li-ion" },
-      { label: "Ingress Protection", value: "IP67" }
-    ]
+      { label: "Ingress Protection", value: "IP67" },
+    ],
   },
   {
     slug: "mx6-ibrid",
@@ -499,15 +529,15 @@ export const products: Product[] = [
       "Full color graphic LCD display",
       "24 interchangeable sensor options (incl. PID and IR)",
       "Rugged overmold design for harsh environments",
-      "Intuitive menu-driven navigation"
+      "Intuitive menu-driven navigation",
     ],
     specs: [
       { label: "Dimensions", value: "135 x 77 x 43 mm" },
       { label: "Weight", value: "409 g" },
       { label: "Sensors", value: "Up to 6 gases" },
       { label: "Display", value: "Color Graphic LCD" },
-      { label: "Ingress Protection", value: "IP66" }
-    ]
+      { label: "Ingress Protection", value: "IP66" },
+    ],
   },
   {
     slug: "tango-tx2",
@@ -523,15 +553,15 @@ export const products: Product[] = [
       "DualSense Technology for increased safety",
       "Guaranteed for Life™ warranty",
       "AlarmAmp™ increases audible alarm to 110 dB",
-      "Ultra-compact and lightweight design"
+      "Ultra-compact and lightweight design",
     ],
     specs: [
       { label: "Dimensions", value: "99 x 51 x 35 mm" },
       { label: "Weight", value: "126 g" },
       { label: "Sensors", value: "2 individual sensors" },
       { label: "Battery", value: "Replaceable Lithium (2 years)" },
-      { label: "Ingress Protection", value: "IP66 / IP67" }
-    ]
+      { label: "Ingress Protection", value: "IP66 / IP67" },
+    ],
   },
 
   // ISC Portable Single-Gas
@@ -549,7 +579,7 @@ export const products: Product[] = [
       "Guaranteed for Life™ warranty",
       "Always-on operation with 2-3 years runtime",
       "Polycarbonate case with rubber overmold",
-      "100 dB alarm (110 dB with optional AlarmAmp™)"
+      "100 dB alarm (110 dB with optional AlarmAmp™)",
     ],
     specs: [
       { label: "Dimensions", value: "99 x 51 x 35 mm" },
@@ -557,8 +587,8 @@ export const products: Product[] = [
       { label: "Sensors", value: "Electrochemical (CO, H2S, NO2, SO2)" },
       { label: "Ingress Protection", value: "IP66 / IP67" },
       { label: "Battery", value: "3.6V Primary Lithium (2-3 years)" },
-      { label: "Display", value: "Segment LCD" }
-    ]
+      { label: "Display", value: "Segment LCD" },
+    ],
   },
   {
     slug: "gasbadge-pro",
@@ -574,15 +604,15 @@ export const products: Product[] = [
       "Guaranteed for Life™ warranty",
       "IR communications for docking and configuration",
       "Customizable alarm limits",
-      "Water resistant and durable housing"
+      "Water resistant and durable housing",
     ],
     specs: [
       { label: "Dimensions", value: "94 x 50.8 x 27.9 mm" },
       { label: "Weight", value: "85 g" },
       { label: "Sensors", value: "Single gas (Interchangeable)" },
       { label: "Battery", value: "Replaceable CR2 (1 year)" },
-      { label: "Display", value: "Custom LCD with backlight" }
-    ]
+      { label: "Display", value: "Custom LCD with backlight" },
+    ],
   },
   {
     slug: "t40-ii-rattler",
@@ -598,15 +628,15 @@ export const products: Product[] = [
       "2-year continuous run time",
       "IP68 water and dust resistant",
       "Compact, robust, and reliable design",
-      "Clear visual, audible, and vibrating alarms"
+      "Clear visual, audible, and vibrating alarms",
     ],
     specs: [
       { label: "Dimensions", value: "86 x 58 x 29 mm" },
       { label: "Weight", value: "98 g" },
       { label: "Sensors", value: "H2S or CO" },
       { label: "Battery", value: "Non-replaceable Li (2 years)" },
-      { label: "Alarms", value: "95 dB audible alarm" }
-    ]
+      { label: "Alarms", value: "95 dB audible alarm" },
+    ],
   },
 
   // ISC Area Monitors & Docking
@@ -616,7 +646,7 @@ export const products: Product[] = [
     brand: "Industrial Scientific",
     type: "Portable",
     detectorType: "Area Monitor",
-    gases: ["H2S", "CO", "O2", "LEL", "NH3", "Cl2", "VOCs"],
+    gases: ["H2S", "CO", "O2", "LEL", "NH3", "Cl2", "VOC"],
     image: "/img/radius-bz1.png",
     short: "Rugged area monitor with industry-leading battery life and LENS Wireless.",
     features: [
@@ -625,7 +655,7 @@ export const products: Product[] = [
       "LENS Wireless for seamless alarm sharing",
       "108 dB audible alarm & redundant LED strobes",
       "Customizable text-based alarm action messages",
-      "Downward-facing sensors for all-weather accuracy"
+      "Downward-facing sensors for all-weather accuracy",
     ],
     specs: [
       { label: "Dimensions", value: "29 x 29 x 55 cm" },
@@ -633,8 +663,8 @@ export const products: Product[] = [
       { label: "Sensors", value: "Up to 7 gases" },
       { label: "Ingress Protection", value: "IP66" },
       { label: "Battery Runtime", value: "Up to 7 days (168 hours)" },
-      { label: "Alarms", value: "108 dB at 1m, visual strobes" }
-    ]
+      { label: "Alarms", value: "108 dB at 1m, visual strobes" },
+    ],
   },
   {
     slug: "dsx-docking-station",
@@ -650,15 +680,15 @@ export const products: Product[] = [
       "Cloud-based or local software (iNet) options",
       "Automatic record keeping and compliance tracking",
       "Print calibration certificates directly",
-      "Auto-detects gas cylinders and expiration dates"
+      "Auto-detects gas cylinders and expiration dates",
     ],
     specs: [
       { label: "Dimensions", value: "22.7 x 16.9 x 27.3 cm" },
       { label: "Ports", value: "3 gas ports, 1 fresh air" },
       { label: "Network", value: "10/100 Ethernet" },
       { label: "Power", value: "110-240V AC" },
-      { label: "Function", value: "Calibration / Docking" }
-    ]
+      { label: "Function", value: "Calibration / Docking" },
+    ],
   },
 
   // Gastron Fixed Gas Detectors
@@ -676,15 +706,15 @@ export const products: Product[] = [
       "Explosion-proof structure for hazardous areas",
       "Standard 4-20mA continuous output signal",
       "Built-in microprocessor for reliability",
-      "Easy zero and span adjustment"
+      "Easy zero and span adjustment",
     ],
     specs: [
       { label: "Detection", value: "Flammable Gases (LEL)" },
       { label: "Response Time", value: "< 15 sec" },
       { label: "Output", value: "4-20mA DC" },
       { label: "Power", value: "24V DC" },
-      { label: "Enclosure", value: "Ex d IIC T6" }
-    ]
+      { label: "Enclosure", value: "Ex d IIC T6" },
+    ],
   },
   {
     slug: "gastron-gtd-2000tx",
@@ -700,15 +730,15 @@ export const products: Product[] = [
       "Fast response time to toxic leaks and oxygen deficiency",
       "Explosion-proof structure (Ex d IIC T6)",
       "Standard 4-20mA analog output",
-      "Easy maintenance and calibration"
+      "Easy maintenance and calibration",
     ],
     specs: [
       { label: "Detection", value: "Toxic Gases & Oxygen" },
       { label: "Output Signal", value: "4-20mA DC" },
       { label: "Accuracy", value: "±3% / Full scale" },
       { label: "Power", value: "24V DC" },
-      { label: "Enclosure", value: "Ex d IIC T6" }
-    ]
+      { label: "Enclosure", value: "Ex d IIC T6" },
+    ],
   },
   {
     slug: "gastron-gtd-3000ex",
@@ -724,7 +754,7 @@ export const products: Product[] = [
       "2x16 character backlit LCD/OLED display",
       "Non-intrusive calibration via magnetic bar",
       "2-stage alarm outputs and relay contacts",
-      "Status LEDs for Normal, Alarm, and Trouble"
+      "Status LEDs for Normal, Alarm, and Trouble",
     ],
     specs: [
       { label: "Measuring Type", value: "Diffusion type" },
@@ -732,8 +762,8 @@ export const products: Product[] = [
       { label: "Output Signal", value: "4-20mA DC, RS-485 Modbus" },
       { label: "Operating Temp", value: "-20°C to 50°C" },
       { label: "Enclosure Rating", value: "Ex d IIC T6 (Flame-proof)" },
-      { label: "Material", value: "SUS316" }
-    ]
+      { label: "Material", value: "SUS316" },
+    ],
   },
   {
     slug: "gastron-gtd-1000ex",
@@ -749,15 +779,15 @@ export const products: Product[] = [
       "Explosion-proof construction for industrial use",
       "Continuous monitoring of LEL levels",
       "Standard 4-20mA output",
-      "Simple installation and maintenance"
+      "Simple installation and maintenance",
     ],
     specs: [
       { label: "Sensor", value: "Catalytic Cell" },
       { label: "Measuring Range", value: "0-100% LEL" },
       { label: "Output", value: "4-20mA" },
       { label: "Temp Range", value: "-20°C to 50°C" },
-      { label: "Rating", value: "Ex d IIC T5" }
-    ]
+      { label: "Rating", value: "Ex d IIC T5" },
+    ],
   },
   {
     slug: "gastron-gir-3000",
@@ -773,15 +803,15 @@ export const products: Product[] = [
       "Long sensor life (5+ years)",
       "Immune to sensor poisoning",
       "Works in oxygen-depleted environments",
-      "High accuracy and fast response time"
+      "High accuracy and fast response time",
     ],
     specs: [
       { label: "Sensor", value: "Infrared (NDIR)" },
       { label: "Detection", value: "CO2 / Hydrocarbons" },
       { label: "Response", value: "< 10 sec" },
       { label: "Output", value: "4-20mA / RS-485" },
-      { label: "Rating", value: "Ex d IIC T6" }
-    ]
+      { label: "Rating", value: "Ex d IIC T6" },
+    ],
   },
 
   // Gastron Portable Gas Detectors
@@ -799,7 +829,7 @@ export const products: Product[] = [
       "Maintenance-Free up to 2 years of continuous operation",
       "Bluetooth 5.0 for mobile app integration",
       "Compatible with G-Finder Pump (GFP-10)",
-      "Single-button operation with real-time display"
+      "Single-button operation with real-time display",
     ],
     specs: [
       { label: "Dimensions", value: "67 x 119 x 45 mm" },
@@ -807,8 +837,8 @@ export const products: Product[] = [
       { label: "Sensors", value: "Electrochemical & Infrared" },
       { label: "Ingress Protection", value: "IP68" },
       { label: "Battery", value: "3.6V Primary Lithium (Li-SOCl2)" },
-      { label: "Explosion Proof", value: "Ex ia IIC T4 Ga" }
-    ]
+      { label: "Explosion Proof", value: "Ex ia IIC T4 Ga" },
+    ],
   },
   {
     slug: "gastron-g-finder-single",
@@ -824,15 +854,15 @@ export const products: Product[] = [
       "2-year maintenance-free operation",
       "High-visibility LCD display",
       "Rubber overmold for impact protection",
-      "Loud 90dB alarm, bright LEDs, and vibration"
+      "Loud 90dB alarm, bright LEDs, and vibration",
     ],
     specs: [
       { label: "Dimensions", value: "54 x 91 x 32 mm" },
       { label: "Weight", value: "93 g" },
       { label: "Battery", value: "Lithium (2 years)" },
       { label: "Alarms", value: "90dB / LED / Vibrate" },
-      { label: "Rating", value: "IP67" }
-    ]
+      { label: "Rating", value: "IP67" },
+    ],
   },
   {
     slug: "gastron-g-finder-pump",
@@ -848,14 +878,14 @@ export const products: Product[] = [
       "Easy slide-in attachment mechanism",
       "Enables confined space entry clearance",
       "Built-in dust and water filter",
-      "Low flow alarm indicator"
+      "Low flow alarm indicator",
     ],
     specs: [
       { label: "Flow Rate", value: "0.5 L/min" },
       { label: "Power", value: "Rechargeable Li-ion" },
       { label: "Operating Time", value: "10+ hours" },
-      { label: "Weight", value: "150 g" }
-    ]
+      { label: "Weight", value: "150 g" },
+    ],
   },
 
   // Gastron Fire & Safety / Controllers
@@ -873,15 +903,15 @@ export const products: Product[] = [
       "High immunity to false alarms",
       "Fast response to fires",
       "Explosion-proof housing",
-      "Wide field of view"
+      "Wide field of view",
     ],
     specs: [
       { label: "Detection", value: "UV/IR Flame" },
       { label: "Range", value: "Up to 30m" },
       { label: "Response", value: "< 5 sec" },
       { label: "Output", value: "4-20mA / Relays" },
-      { label: "Rating", value: "Ex d IIC T6" }
-    ]
+      { label: "Rating", value: "Ex d IIC T6" },
+    ],
   },
   {
     slug: "gastron-asc-100",
@@ -897,14 +927,14 @@ export const products: Product[] = [
       "Multi-channel inputs (up to 12 channels)",
       "LCD display with touch interface",
       "RS-485 network communication",
-      "Visual and audible alarm indicators"
+      "Visual and audible alarm indicators",
     ],
     specs: [
       { label: "Inputs", value: "4-20mA (4 to 12 CH)" },
       { label: "Outputs", value: "Relay / RS-485" },
       { label: "Display", value: "Graphic LCD" },
-      { label: "Power", value: "110/220V AC" }
-    ]
+      { label: "Power", value: "110/220V AC" },
+    ],
   },
   {
     slug: "gastron-gtl-200",
@@ -919,18 +949,17 @@ export const products: Product[] = [
       "Combined Explosion-Proof Sounder & Beacon",
       "Max 120 dB sound output with 64 sound sources",
       "High-intensity LED with lens-type dispersion",
-      "Adjustable volume and rotation speed"
+      "Adjustable volume and rotation speed",
     ],
     specs: [
       { label: "Sound Output", value: "120 dB @ 1m" },
       { label: "Visual", value: "LED (Red, Green, Yellow, Blue)" },
       { label: "Ingress Protection", value: "IP66" },
       { label: "Explosion Proof", value: "Ex d IIC T4–T6" },
-      { label: "Weight", value: "6.2 kg" }
-    ]
-  }
+      { label: "Weight", value: "6.2 kg" },
+    ],
+  },
 ];
-
 
 export const projects: Project[] = [
   {
@@ -999,8 +1028,7 @@ export const posts: Post[] = [
   {
     slug: "confined-space-entry-checklist",
     title: "A field-tested confined space entry checklist for Indonesian operators",
-    excerpt:
-      "A concise CSE checklist mapped to Permenaker 09/2016 and OSHA 1910.146 — with the field-level detail that keeps entries incident-free.",
+    excerpt: "A short checklist covering the stages before, during and after confined space entry.",
     date: "2026-03-30",
     author: "SSH Operations",
     readMinutes: 8,
@@ -1008,7 +1036,7 @@ export const posts: Post[] = [
     body: [
       "Confined space entry incidents almost never come down to one broken control; they come down to a chain of small omissions. A rigorous checklist stops that chain.",
       "Before entry: classify the space, verify LOTO, ventilate and test the atmosphere. During entry: keep continuous communications with an attendant who stays outside. After entry: log gas readings and reconcile the permit.",
-      "The Permenaker 09/2016 framework is compatible with OSHA 1910.146 — most Indonesian operators run to whichever is stricter. A single procedure covering both keeps documentation simple and audits painless.",
+      "In Indonesia, Permenaker No. 11 of 2023 covers occupational safety and health in confined spaces. This summary does not replace site safety procedures or entry permits.",
     ],
   },
 ];
@@ -1129,7 +1157,8 @@ export function getLocalizedIndustries(lang: Language): Industry[] {
       slug: "oil-gas",
       name: "Minyak & Gas",
       icon: Fuel,
-      short: "Operator hulu, antara, dan hilir mempercayakan penanganan H2S dan ruang terbatas pada anjungan, tangki, dan jaringan pipa.",
+      short:
+        "Operator hulu, antara, dan hilir mempercayakan penanganan H2S dan ruang terbatas pada anjungan, tangki, dan jaringan pipa.",
       challenges: [
         "Paparan H2S tinggi dan hidrokarbon volatil",
         "Pembersihan tangki dan masuk bejana dengan jadwal ketat",
@@ -1161,7 +1190,8 @@ export function getLocalizedIndustries(lang: Language): Industry[] {
       slug: "mining",
       name: "Pertambangan",
       icon: Mountain,
-      short: "Pemantauan gas tambang bawah tanah dan terbuka, pengujian ruang pengungsian, dan siaga penyelamatan.",
+      short:
+        "Pemantauan gas tambang bawah tanah dan terbuka, pengujian ruang pengungsian, dan siaga penyelamatan.",
       challenges: [
         "Risiko metana, CO, dan oksigen rendah di bawah tanah",
         "Jarak jauh antar area kerja",
@@ -1177,7 +1207,8 @@ export function getLocalizedIndustries(lang: Language): Industry[] {
       slug: "marine",
       name: "Maritim",
       icon: Ship,
-      short: "Sertifikasi bebas gas (gas-free) untuk ruang palka, ballast, dan tangki bunker di perairan Indonesia.",
+      short:
+        "Sertifikasi bebas gas (gas-free) untuk ruang palka, ballast, dan tangki bunker di perairan Indonesia.",
       challenges: [
         "Izin kerja panas (hot work) di ruang tertutup",
         "Sertifikasi bebas gas kapal tanker",
@@ -1209,7 +1240,8 @@ export function getLocalizedIndustries(lang: Language): Industry[] {
       slug: "construction",
       name: "Konstruksi",
       icon: Hammer,
-      short: "Pekerjaan galian, terowongan, dan utilitas diamankan dengan pemantauan atmosfer dan penyelamatan siaga.",
+      short:
+        "Pekerjaan galian, terowongan, dan utilitas diamankan dengan pemantauan atmosfer dan penyelamatan siaga.",
       challenges: [
         "Ruang utilitas bawah tanah dan manhole",
         "Sambungan saluran pembuangan dan drainase",
@@ -1225,7 +1257,8 @@ export function getLocalizedIndustries(lang: Language): Industry[] {
       slug: "energy",
       name: "Energi",
       icon: Zap,
-      short: "Pembangkit listrik, panas bumi, dan energi terbarukan — keselamatan gas dan bejana secara menyeluruh.",
+      short:
+        "Pembangkit listrik, panas bumi, dan energi terbarukan — keselamatan gas dan bejana secara menyeluruh.",
       challenges: [
         "Risiko SF6, H2S, dan amonia",
         "Masuk bejana selama masa pemeliharaan (outage)",
@@ -1246,120 +1279,270 @@ export function getLocalizedServices(lang: Language): Service[] {
     if (s.slug === "gas-detection-system") {
       return {
         ...s,
+        scope: [
+          "Survei lokasi dan penilaian bahaya",
+          "Perancangan dan rekayasa sistem",
+          "Pengadaan dan pemasangan peralatan",
+          "Pengujian, komisioning, dan serah terima",
+        ],
+        equipment: [
+          "Transmiter gas tetap (LEL, gas beracun, O2)",
+          "Pengendali dan panel alarm",
+          "Detektor multigas portabel",
+          "Alarm suara dan lampu peringatan",
+        ],
+        faqs: [
+          {
+            q: "Apakah sistem bisa dirancang khusus?",
+            a: "Ya. Tim kami menyesuaikan tata letak dengan bahaya dan kondisi struktur di lokasi Anda.",
+          },
+          {
+            q: "Merek apa saja yang didukung?",
+            a: "Kami mendukung Industrial Scientific, Dräger, MSA, dan Gastron.",
+          },
+        ],
         title: "Sistem Deteksi Gas",
         short: "Desain, pasokan, dan instalasi sistem deteksi gas tetap dan portabel.",
-        overview: "Kami menyediakan solusi deteksi gas komprehensif yang disesuaikan dengan kebutuhan operasional Anda. Sistem kami memastikan peringatan dini terhadap gas beracun dan mudah terbakar untuk melindungi personel dan aset penting.",
-        benefits: ["Desain tata letak khusus untuk cakupan optimal", "Integrasi dengan sistem keselamatan pabrik", "Keandalan tinggi di lingkungan ekstrem", "Kepatuhan standar keselamatan internasional"],
+        overview:
+          "Kami menyediakan solusi deteksi gas komprehensif yang disesuaikan dengan kebutuhan operasional Anda. Sistem kami memastikan peringatan dini terhadap gas beracun dan mudah terbakar untuk melindungi personel dan aset penting.",
+        benefits: [
+          "Desain tata letak khusus untuk cakupan optimal",
+          "Integrasi dengan sistem keselamatan pabrik",
+          "Keandalan tinggi di lingkungan ekstrem",
+          "Kepatuhan standar keselamatan internasional",
+        ],
         process: [
           { title: "Penilaian", body: "Mengevaluasi bahaya lokasi dan penempatan." },
           { title: "Desain", body: "Merancang solusi deteksi khusus." },
           { title: "Instalasi", body: "Memasang peralatan deteksi dengan aman." },
-          { title: "Komisioning", body: "Menguji alarm sebelum serah terima." }
-        ]
+          { title: "Komisioning", body: "Menguji alarm sebelum serah terima." },
+        ],
       };
     }
     if (s.slug === "gas-monitoring-system") {
       return {
         ...s,
+        scope: [
+          "Pemasangan pemantau area nirkabel",
+          "Penyiapan perangkat lunak dan dasbor pemantauan pusat",
+          "Konfigurasi jaringan telemetri",
+          "Pelatihan operator ruang kendali",
+        ],
+        equipment: [
+          "Pemantau area nirkabel seperti Radius BZ1",
+          "Perangkat lunak pemantauan terpusat (iNet Now)",
+          "Penguat sinyal dan gerbang jaringan",
+          "Pencatat data berbasis cloud",
+        ],
+        faqs: [
+          {
+            q: "Apakah data dapat dipantau dari jarak jauh?",
+            a: "Ya. Manajer keselamatan dapat memantau data secara langsung dari mana pun melalui sistem berbasis cloud.",
+          },
+        ],
         title: "Sistem Pemantauan Gas",
         short: "Solusi pemantauan atmosfer real-time untuk keselamatan berkelanjutan.",
-        overview: "Pemantauan gas berkelanjutan sangat penting. Kami menawarkan solusi pemantauan dengan pencatatan data dan telemetri nirkabel untuk memberi informasi kondisi atmosfer 24/7.",
-        benefits: ["Visibilitas real-time pembacaan gas", "Telemetri nirkabel yang cepat", "Pencatatan data komprehensif untuk audit", "Peringatan otomatis ke manajer keselamatan"],
+        overview:
+          "Pemantauan gas berkelanjutan sangat penting. Kami menawarkan solusi pemantauan dengan pencatatan data dan telemetri nirkabel untuk memberi informasi kondisi atmosfer 24/7.",
+        benefits: [
+          "Visibilitas real-time pembacaan gas",
+          "Telemetri nirkabel yang cepat",
+          "Pencatatan data komprehensif untuk audit",
+          "Peringatan otomatis ke manajer keselamatan",
+        ],
         process: [
           { title: "Perencanaan", body: "Mengidentifikasi zona kritis pemantauan." },
           { title: "Persiapan", body: "Menyebarkan monitor nirkabel." },
           { title: "Koneksi", body: "Mengintegrasikan umpan data." },
-          { title: "Pemantauan", body: "Menyediakan peringatan waktu nyata." }
-        ]
+          { title: "Pemantauan", body: "Menyediakan peringatan waktu nyata." },
+        ],
       };
     }
     if (s.slug === "calibration-maintenance") {
       return {
         ...s,
+        scope: [
+          "Uji respons dan kalibrasi rentang penuh",
+          "Pemeriksaan dan penggantian sensor",
+          "Pembaruan firmware dan konfigurasi",
+          "Penerbitan sertifikat dan pencatatan",
+        ],
+        equipment: [
+          "Tabung gas kalibrasi bersertifikat",
+          "Stasiun dok dari produsen asli",
+          "Regulator aliran digital",
+          "Perangkat lunak diagnostik",
+        ],
+        faqs: [
+          {
+            q: "Berapa lama proses kalibrasi?",
+            a: "Umumnya 24–48 jam di bengkel. Kalibrasi di lokasi dapat selesai pada hari yang sama.",
+          },
+          {
+            q: "Apakah kami bisa menggunakan layanan untuk peralatan merek lain?",
+            a: "Ya, kami dapat mengalibrasi dan merawat peralatan Industrial Scientific, MSA, dan Dräger.",
+          },
+        ],
         title: "Kalibrasi & Pemeliharaan",
         short: "Kalibrasi tersertifikasi, bump test, dan perawatan armada detektor gas.",
-        overview: "Detektor butuh pemeliharaan rutin. Teknisi tersertifikasi kami menyediakan kalibrasi dan perbaikan penuh untuk armada Anda, memastikan alat responsif saat dibutuhkan.",
-        benefits: ["Kalibrasi tertelusur (traceable)", "Campuran gas OEM tersertifikasi", "Opsi di lokasi (on-site) atau workshop", "Sertifikat digital"],
+        overview:
+          "Detektor butuh pemeliharaan rutin. Teknisi tersertifikasi kami menyediakan kalibrasi dan perbaikan penuh untuk armada Anda, memastikan alat responsif saat dibutuhkan.",
+        benefits: [
+          "Kalibrasi tertelusur (traceable)",
+          "Campuran gas OEM tersertifikasi",
+          "Opsi di lokasi (on-site) atau workshop",
+          "Sertifikat digital",
+        ],
         process: [
           { title: "Diagnosis", body: "Pemeriksaan fungsi dan sensor." },
           { title: "Kalibrasi", body: "Kalibrasi bentang (span)." },
           { title: "Perbaikan", body: "Penggantian suku cadang rusak." },
-          { title: "Sertifikasi", body: "Penerbitan sertifikat digital." }
-        ]
+          { title: "Sertifikasi", body: "Penerbitan sertifikat digital." },
+        ],
       };
     }
     if (s.slug === "h2s-safety-services") {
       return {
         ...s,
+        scope: [
+          "Penilaian risiko H2S di lokasi",
+          "Penempatan teknisi keselamatan",
+          "Pemasangan sistem suplai udara berjenjang dan SCBA",
+          "Kesiagaan tim penyelamat dan latihan tanggap darurat",
+        ],
+        equipment: [
+          "SCBA dan alat bantu pernapasan untuk evakuasi (EEBD)",
+          "Sistem suplai udara berjenjang bertekanan tinggi",
+          "Detektor multigas portabel",
+          "Kantong angin dan rambu keselamatan",
+        ],
+        faqs: [
+          {
+            q: "Apakah teknisinya bersertifikat?",
+            a: "Ya. Semua teknisi keselamatan H2S kami memiliki sertifikat yang berlaku dan rutin mengikuti latihan tanggap darurat.",
+          },
+        ],
         title: "Layanan Keselamatan H2S",
         short: "Siaga H2S, pemantauan, dan tanggap darurat operasi berrisiko tinggi.",
-        overview: "H2S sangat beracun. Layanan keselamatan kami menyediakan teknisi terlatih, pemantauan terus-menerus, dan sistem udara pernapasan yang komprehensif untuk kru Anda.",
-        benefits: ["Teknisi ahli tersedia 24/7", "Pemantauan atmosfer terus-menerus", "Sistem cascade udara pernapasan", "Rencana darurat terdokumentasi"],
+        overview:
+          "H2S sangat beracun. Layanan keselamatan kami menyediakan teknisi terlatih, pemantauan terus-menerus, dan sistem udara pernapasan yang komprehensif untuk kru Anda.",
+        benefits: [
+          "Teknisi ahli tersedia 24/7",
+          "Pemantauan atmosfer terus-menerus",
+          "Sistem cascade udara pernapasan",
+          "Rencana darurat terdokumentasi",
+        ],
         process: [
           { title: "Penilaian", body: "Menyusun ERP H2S khusus." },
           { title: "Mobilisasi", body: "Mengerahkan teknisi dan peralatan." },
           { title: "Pemantauan", body: "Pengawasan kru berkelanjutan." },
-          { title: "Tanggapan", body: "Tindakan langsung penyelamatan." }
-        ]
+          { title: "Tanggapan", body: "Tindakan langsung penyelamatan." },
+        ],
       };
     }
     if (s.slug === "tank-cleaning-cse") {
       return {
         ...s,
+        scope: [
+          "Penerbitan izin kerja dan isolasi sumber bahaya",
+          "Ventilasi mekanis dan pengujian gas",
+          "Pengawasan petugas pembersih tangki",
+          "Kesiagaan tim penyelamat ruang terbatas",
+        ],
+        equipment: [
+          "Tripod, lengan davit, dan alat penarik",
+          "Blower tahan ledakan dan saluran udara",
+          "Sabuk pengaman seluruh tubuh dan tali pengaman otomatis (SRL)",
+          "Pompa pengambilan sampel multigas",
+        ],
+        faqs: [
+          {
+            q: "Apakah tersedia tim penyelamat?",
+            a: "Ya, layanan kami mencakup tim penyelamat terlatih dengan perlengkapan lengkap yang siap melakukan evakuasi.",
+          },
+        ],
         title: "Pembersihan Tangki & Ruang Terbatas",
         short: "Solusi masuk ruang terbatas (CSE) dan pembersihan tangki aman.",
-        overview: "Kami menyediakan solusi CSE lengkap termasuk manajemen izin kerja, ventilasi, pengujian atmosfer, dan tim penyelamat siaga untuk pembersihan tangki.",
-        benefits: ["Kepatuhan OSHA dan Permenaker", "Pengujian gas ketat", "Petugas pengawas terlatih", "Tim siaga penyelamatan vertikal"],
+        overview:
+          "Kami menyediakan solusi CSE lengkap termasuk manajemen izin kerja, ventilasi, pengujian atmosfer, dan tim penyelamat siaga untuk pembersihan tangki.",
+        benefits: [
+          "Kepatuhan OSHA dan Permenaker",
+          "Pengujian gas ketat",
+          "Petugas pengawas terlatih",
+          "Tim siaga penyelamatan vertikal",
+        ],
         process: [
           { title: "Perencanaan", body: "Membuat JSA spesifik." },
           { title: "Isolasi", body: "Melakukan LOTO dan ventilasi." },
           { title: "Pengujian", body: "Verifikasi atmosfer aman." },
-          { title: "Eksekusi", body: "Pengawasan terus-menerus." }
-        ]
+          { title: "Eksekusi", body: "Pengawasan terus-menerus." },
+        ],
       };
     }
     if (s.slug === "fire-alarm-system") {
       return {
         ...s,
+        scope: [
+          "Penilaian risiko kebakaran dan desain sistem",
+          "Pemasangan detektor asap, panas, dan nyala api",
+          "Konfigurasi panel kendali alarm kebakaran",
+          "Perawatan berkala dan pengujian alarm",
+        ],
+        equipment: [
+          "Panel alarm kebakaran beralamat",
+          "Detektor asap optik dan panas",
+          "Detektor nyala api inframerah rangkap tiga (IR3)",
+          "Tombol alarm manual dan sirene",
+        ],
+        faqs: [
+          {
+            q: "Apakah alarm kebakaran dapat diintegrasikan dengan detektor gas?",
+            a: "Ya, kami sering menggabungkan sistem kebakaran dan gas dalam satu panel kendali keselamatan.",
+          },
+        ],
         title: "Sistem Alarm Kebakaran",
         short: "Instalasi dan pemeliharaan sistem pendeteksi api tingkat lanjut.",
-        overview: "Deteksi dini sangat penting. Kami menyediakan solusi sistem alarm kebakaran dari desain tata letak, instalasi, hingga integrasi dengan sistem keselamatan.",
-        benefits: ["Deteksi cepat api dan asap", "Kepatuhan kode kebakaran (NFPA)", "Integrasi dengan deteksi gas", "Solusi terukur untuk semua fasilitas"],
+        overview:
+          "Deteksi dini sangat penting. Kami menyediakan solusi sistem alarm kebakaran dari desain tata letak, instalasi, hingga integrasi dengan sistem keselamatan.",
+        benefits: [
+          "Deteksi cepat api dan asap",
+          "Kepatuhan kode kebakaran (NFPA)",
+          "Integrasi dengan deteksi gas",
+          "Solusi terukur untuk semua fasilitas",
+        ],
         process: [
           { title: "Desain", body: "Memetakan penempatan detektor." },
           { title: "Instalasi", body: "Memasang panel dan kabel." },
           { title: "Integrasi", body: "Menghubungkan dengan sistem keselamatan." },
-          { title: "Pemeliharaan", body: "Pengujian rutin kesiapan alarm." }
-        ]
+          { title: "Pemeliharaan", body: "Pengujian rutin kesiapan alarm." },
+        ],
       };
     }
     return s;
   });
 }
 
+const gasNames: Record<string, string> = {
+  Calibration: "Kalibrasi",
+  Flammable: "Mudah terbakar",
+  Toxic: "Beracun",
+  Sampling: "Pengambilan sampel",
+  Flame: "Api",
+  Controller: "Pengendali",
+};
+export function gasLabel(gas: string, language: Language) {
+  return language === "id" ? (gasNames[gas] ?? gas) : gas;
+}
 export function getLocalizedProducts(lang: Language): Product[] {
   if (lang === "en") return products;
-  return products.map((p) => {
-    if (p.slug === "drager-x-am-8000") {
-      return { ...p, short: "Detektor portabel 1-7 gas dengan pompa untuk masuk tangki dan bejana." };
-    }
-    if (p.slug === "msa-altair-5x") {
-      return { ...p, short: "Multi-gas tangguh dengan PID untuk pemantauan VOC." };
-    }
-    if (p.slug === "honeywell-bw-icon") {
-      return { ...p, short: "Multi-gas disposable 2 tahun bebas perawatan." };
-    }
-    if (p.slug === "rki-gx-3r-pro") {
-      return { ...p, short: "Monitor 5-gas ringkas dengan alarm man-down." };
-    }
-    if (p.slug === "drager-polytron-8900") {
-      return { ...p, short: "Detektor kebocoran gas ultrasonik untuk jalur tekanan tinggi." };
-    }
-    if (p.slug === "msa-general-monitors-s5000") {
-      return { ...p, short: "Pemancar tetap modular untuk instalasi permanen." };
-    }
-    return p;
-  });
+  return products.map((p) => ({
+    ...p,
+    ...productText[p.slug],
+    specs: p.specs.map(({ label, value }) => ({
+      label: productTerm(label),
+      value: productTerm(value),
+    })),
+  }));
 }
 
 export function getLocalizedCertifications(lang: Language) {

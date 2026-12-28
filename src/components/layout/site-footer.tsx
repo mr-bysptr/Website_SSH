@@ -1,11 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { services, industries, site, buildEmailUrl } from "@/lib/site";
+import { getLocalizedServices, getLocalizedIndustries, site, buildEmailUrl } from "@/lib/site";
 import logoSurya from "@/assets/Logo_Surya.webp";
 import { useLanguage } from "@/lib/language-context";
 
 export function SiteFooter() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const services = getLocalizedServices(language);
+  const industries = getLocalizedIndustries(language);
 
   return (
     <footer className="mt-24 border-t border-border bg-secondary text-secondary-foreground">
@@ -17,7 +19,7 @@ export function SiteFooter() {
           <p className="mt-4 max-w-sm text-sm leading-relaxed opacity-80">
             {t(
               "Layanan H2S spesialis, pekerjaan ruang terbatas (confined space), sewa, penjualan, dan kalibrasi detektor gas untuk minyak & gas, petrokimia, pertambangan, maritim, dan manufaktur di Indonesia.",
-              site.description
+              site.description,
             )}
           </p>
           <ul className="mt-6 space-y-2 text-sm">
@@ -70,6 +72,7 @@ export function SiteFooter() {
           <FooterLink to="/about">{t("Tentang Kami", "About")}</FooterLink>
           <FooterLink to="/projects">{t("Proyek", "Projects")}</FooterLink>
           <FooterLink to="/certifications">{t("Sertifikasi", "Certifications")}</FooterLink>
+          <FooterLink to="/blog">Blog</FooterLink>
           <FooterLink to="/faq">FAQ</FooterLink>
           <FooterLink to="/contact">{t("Kontak", "Contact")}</FooterLink>
         </FooterCol>
@@ -77,8 +80,16 @@ export function SiteFooter() {
 
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col items-center justify-between gap-3 py-5 text-xs opacity-70 sm:flex-row">
-          <p>© {new Date().getFullYear()} {site.name}. {t("Hak cipta dilindungi undang-undang.", "All rights reserved.")}</p>
-          <p>{t("Tersertifikasi · Terdaftar Kemnaker · Berkemampuan IECEx / ATEX", "Certified · Kemnaker Registered · IECEx / ATEX capable")}</p>
+          <p>
+            © {new Date().getFullYear()} {site.name}.{" "}
+            {t("Hak cipta dilindungi undang-undang.", "All rights reserved.")}
+          </p>
+          <p>
+            {t(
+              "Tersertifikasi · Terdaftar Kemnaker · Berkemampuan IECEx / ATEX",
+              "Certified · Kemnaker Registered · IECEx / ATEX capable",
+            )}
+          </p>
         </div>
       </div>
     </footer>

@@ -1,23 +1,30 @@
+import { useQuotation } from "@/lib/use-quotation";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Phone } from "lucide-react";
-import { buildWhatsAppUrl, site } from "@/lib/site";
+import { site } from "@/lib/site";
 import { useLanguage } from "@/lib/language-context";
 
 export function CTABanner({
   title,
   description,
   primaryLabel,
-  primaryTo = "/contact",
 }: {
   title?: string;
   description?: string;
   primaryLabel?: string;
-  primaryTo?: string;
 }) {
   const { t } = useLanguage();
+  const quote = useQuotation();
 
-  const finalTitle = title || t("Dapatkan penawaran harga kurang dari 24 jam.", "Request a quotation in under 24 hours.");
-  const finalDescription = description || t("Beritahu kami lokasi, ruang lingkup, dan tanggal pelaksanaan. Tim HSE kami akan menyiapkan program keselamatan dan memobilisasi tim dalam 1 hari kerja.", "Tell us the site, scope and dates. Our HSE team will scope the safety program and mobilise a crew within a working day.");
+  const finalTitle =
+    title ||
+    t("Dapatkan penawaran harga kurang dari 24 jam.", "Request a quotation in under 24 hours.");
+  const finalDescription =
+    description ||
+    t(
+      "Beritahu kami lokasi, ruang lingkup, dan tanggal pelaksanaan. Tim HSE kami akan menyiapkan program keselamatan dan memobilisasi tim dalam 1 hari kerja.",
+      "Tell us the site, scope and dates. Our HSE team will scope the safety program and mobilise a crew within a working day.",
+    );
   const finalPrimaryLabel = primaryLabel || t("Minta Penawaran", "Request Quotation");
 
   return (
@@ -40,7 +47,8 @@ export function CTABanner({
           </div>
           <div className="flex flex-col gap-3 md:justify-self-end">
             <Link
-              to={primaryTo as never}
+              to="/contact"
+              search={quote.search}
               className="inline-flex h-12 items-center justify-center gap-2 rounded-md bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-card transition hover:bg-primary-hover"
             >
               {finalPrimaryLabel} <ArrowRight className="h-4 w-4" />
@@ -52,7 +60,7 @@ export function CTABanner({
               <Phone className="h-4 w-4" /> {site.phone}
             </a>
             <a
-              href={buildWhatsAppUrl(t("Halo Surya Segara, saya ingin minta penawaran.", "Hello Surya Segara, I would like a quotation."))}
+              href={quote.whatsapp}
               target="_blank"
               rel="noopener"
               className="text-center text-xs text-white/60 hover:text-white"

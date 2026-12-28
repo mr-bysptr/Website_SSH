@@ -10,11 +10,13 @@ export const Route = createFileRoute("/faq")({
   head: () => ({
     meta: [
       { title: `Frequently Asked Questions — ${site.name}` },
-      { name: "description", content: "Answers to common questions about H2S standby, confined space entry, gas detector rental and calibration services in Indonesia." },
+      {
+        name: "description",
+        content:
+          "Answers to common questions about H2S standby, confined space entry, gas detector rental and calibration services in Indonesia.",
+      },
       { property: "og:title", content: `FAQ — ${site.name}` },
-      { property: "og:url", content: "/faq" },
     ],
-    links: [{ rel: "canonical", href: "/faq" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -43,8 +45,14 @@ function FAQ() {
     <>
       <PageHero
         eyebrow="FAQ"
-        title={t("Jawaban atas pertanyaan yang paling sering diajukan.", "Answers to what buyers ask most.")}
-        description={t("Masih memiliki pertanyaan? Kirimkan pesan dan spesialis kami akan merespons dalam 1 hari kerja.", "Still curious? Send us a message and a specialist will respond within one working day.")}
+        title={t(
+          "Jawaban atas pertanyaan yang paling sering diajukan.",
+          "Answers to what buyers ask most.",
+        )}
+        description={t(
+          "Masih memiliki pertanyaan? Kirimkan pesan dan spesialis kami akan merespons dalam 1 hari kerja.",
+          "Still curious? Send us a message and a specialist will respond within one working day.",
+        )}
         breadcrumbs={[{ label: "FAQ" }]}
       />
       <section className="container-page max-w-4xl py-16 md:py-24">

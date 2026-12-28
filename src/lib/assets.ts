@@ -61,44 +61,79 @@ export const img = {
 export function resolveImg(key: string): string {
   const cleaned = key.replace(/^\/img\//, "").replace(/\.(jpg|png|webp)$/, "");
   switch (cleaned) {
-    case "hero-refinery": return img.hero;
-    case "worker-detector": return img.worker;
-    case "confined-space": return img.confinedSpace;
-    case "calibration-lab": return img.calibrationLab;
-    case "h2s-service": return img.h2sService;
-    case "product-portable": return img.productPortable;
-    
-    // Product slugs
-    case "ventis-pro5": return img.ventisPro5;
-    case "ventis-mx4": return img.ventisMx4;
-    case "mx6-ibrid": return img.mx6Ibrid;
-    case "tango-tx2": return img.tangoTx2;
-    case "m40": return img.ventisMx4; 
-    case "tango-tx1": return img.tangoTx1;
-    case "gasbadge-pro": return img.gasBadge;
-    case "t40-ii-rattler": return img.t40;
-    case "radius-bz1": return img.radiusBz1;
-    case "dsx-docking-station": return img.dsxDocking;
-    case "t-dock": return img.dsxDocking; 
-    
-    case "gastron-gtd-2000ex": return img.gtd2000ex;
-    case "gastron-gtd-2000tx": return img.gtd2000tx;
-    case "gastron-gtd-2000voc": return img.gtd2000tx; 
-    case "gastron-gtd-3000ex": return img.gtd3000ex;
-    case "gastron-gtd-1000ex": return img.gtd1000ex;
-    case "gastron-gtd-5000ex": return img.gtd3000ex; 
-    case "gastron-gtd-5000f-ex": return img.gtd3000ex; 
-    case "gastron-gtd-5000f-voc": return img.gtd3000ex; 
-    case "gastron-gir-3000": return img.gir3000;
-    case "gastron-gir-3000a": return img.gir3000; 
-    case "gastron-g-finder-multi": return img.gFinderMulti;
-    case "gastron-g-finder-single": return img.gFinderSingle;
-    case "gastron-gfu-b1": return img.gFinderMulti; 
-    case "gastron-g-finder-pump": return img.gFinderPump;
-    case "gastron-gtf-1100u": return img.gtf1100u;
-    case "gastron-asc-100": return img.afc100;
-    case "gastron-gtl-200": return img.gtl200;
+    case "hero-refinery":
+      return img.hero;
+    case "worker-detector":
+      return img.worker;
+    case "confined-space":
+      return img.confinedSpace;
+    case "calibration-lab":
+      return img.calibrationLab;
+    case "h2s-service":
+      return img.h2sService;
+    case "product-portable":
+      return img.productPortable;
 
-    default: return img.productPortable;
+    // Product slugs
+    case "ventis-pro5":
+      return img.ventisPro5;
+    case "ventis-mx4":
+      return img.ventisMx4;
+    case "mx6-ibrid":
+      return img.mx6Ibrid;
+    case "tango-tx2":
+      return img.tangoTx2;
+    case "m40":
+      return img.ventisMx4;
+    case "tango-tx1":
+      return img.tangoTx1;
+    case "gasbadge-pro":
+      return img.gasBadge;
+    case "t40-ii-rattler":
+      return img.t40;
+    case "radius-bz1":
+      return img.radiusBz1;
+    case "dsx-docking-station":
+      return img.dsxDocking;
+    case "t-dock":
+      return img.dsxDocking;
+
+    case "gastron-gtd-2000ex":
+      return img.gtd2000ex;
+    case "gastron-gtd-2000tx":
+      return img.gtd2000tx;
+    case "gastron-gtd-2000voc":
+      return img.gtd2000tx;
+    case "gastron-gtd-3000ex":
+      return img.gtd3000ex;
+    case "gastron-gtd-1000ex":
+      return img.gtd1000ex;
+    case "gastron-gtd-5000ex":
+      return img.gtd3000ex;
+    case "gastron-gtd-5000f-ex":
+      return img.gtd3000ex;
+    case "gastron-gtd-5000f-voc":
+      return img.gtd3000ex;
+    case "gastron-gir-3000":
+      return img.gir3000;
+    case "gastron-gir-3000a":
+      return img.gir3000;
+    case "gastron-g-finder-multi":
+      return img.gFinderMulti;
+    case "gastron-g-finder-single":
+      return img.gFinderSingle;
+    case "gastron-gfu-b1":
+      return img.gFinderMulti;
+    case "gastron-g-finder-pump":
+      return img.gFinderPump;
+    case "gastron-gtf-1100u":
+      return img.gtf1100u;
+    case "gastron-asc-100":
+      return img.afc100;
+    case "gastron-gtl-200":
+      return img.gtl200;
+
+    default:
+      return img.productPortable;
   }
 }

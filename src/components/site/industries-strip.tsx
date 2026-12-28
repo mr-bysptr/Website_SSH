@@ -97,7 +97,10 @@ export function CertificationsGrid() {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {localizedCerts.map((c) => (
-        <div key={c.name} className="flex items-start gap-4 rounded-xl border border-border bg-surface p-5 shadow-card">
+        <div
+          key={c.name}
+          className="flex items-start gap-4 rounded-xl border border-border bg-surface p-5 shadow-card"
+        >
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
             <c.icon className="h-5 w-5" />
           </span>
@@ -123,9 +126,9 @@ export function DistributorLogos() {
           key={l.name}
           className="group flex h-40 w-[calc(50%-0.5rem)] sm:w-80 items-center justify-center rounded-xl border border-border bg-surface p-4 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-card"
         >
-          <img 
-            src={l.image} 
-            alt={`Logo ${l.name}`} 
+          <img
+            src={l.image}
+            alt={`Logo ${l.name}`}
             className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
           />
         </div>
