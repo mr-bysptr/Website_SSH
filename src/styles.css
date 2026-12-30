@@ -187,12 +187,3 @@
     linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 5%, transparent) 1px, transparent 1px);
   background-size: 48px 48px;
 }
-
-@media print {
-  .flex:has(> main > .product-print) { display:block; min-height:0; }
-  .flex:has(> main > .product-print) > :not(main),
-  main:has(> .product-print) > :not(.product-print) { display:none !important; }
-  main:has(> .product-print) { padding:0; }
-  .product-print { display:block; color:black; font-size:11pt; line-height:1.45; }
-  .product-print dl > div { break-inside:avoid; }
-}

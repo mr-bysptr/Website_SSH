@@ -29,7 +29,7 @@ export function SiteFooter() {
             </li>
             <li>
               <a
-                href={`tel:${site.phone.replace(/\s/g, "")}`}
+                href={site.phoneUrl}
                 className="flex items-start gap-2.5 opacity-90 transition hover:text-primary"
               >
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" />

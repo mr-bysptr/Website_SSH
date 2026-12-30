@@ -56,7 +56,7 @@ function Contact() {
                 Icon={Phone}
                 label={t("Telepon", "Phone")}
                 value={site.phone}
-                href={`tel:${site.phone.replace(/\s/g, "")}`}
+                href={site.phoneUrl}
               />
               <ContactItem
                 Icon={Mail}

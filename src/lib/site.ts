@@ -23,8 +23,10 @@ export const site = {
   tagline: "Industrial Safety Support Services",
   description:
     "Specialist H2S services, confined space entry, gas detector rental, sales and calibration for oil & gas, petrochemical, mining, marine, manufacturing, construction and energy operators across Indonesia.",
-  phone: "021 75676868",
-  whatsapp: "+62 87777265623",
+  phone: "+62 821-2244-425",
+  get phoneUrl() {
+    return `tel:${this.phone.replace(/[^+\d]/g, "")}`;
+  },
   email: "indonesia@sshcompany.co.id",
   address: "Jakarta, Indonesia",
   hours: "Mon–Sat · 08:00 – 18:00 WIB",
@@ -35,7 +37,7 @@ export const site = {
 };
 
 export function buildWhatsAppUrl(message: string) {
-  const cleanNumber = site.whatsapp.replace(/\D/g, "");
+  const cleanNumber = site.phone.replace(/\D/g, "");
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
 }
 
@@ -70,8 +72,8 @@ export type Product = {
   slug: string;
   name: string;
   brand: string;
-  type: "Portable" | "Fixed";
-  detectorType: "Single Gas" | "Multi Gas" | "Area Monitor" | "Fixed System";
+  type: "Portable" | "Fixed" | "Breathing Apparatus";
+  category: "Single Gas" | "Multi Gas" | "Area Monitor" | "Fixed System" | "EEBA" | "SCBA" | "ARAP";
   gases: string[];
   image: string;
   short: string;
@@ -463,6 +465,10 @@ export const services: Service[] = [
   },
 ];
 
+export function productName(product: Pick<Product, "brand" | "name">) {
+  return [product.brand, product.name].filter(Boolean).join(" ");
+}
+
 export const products: Product[] = [
   // ISC Portable Multi-Gas
   {
@@ -470,7 +476,7 @@ export const products: Product[] = [
     name: "Ventis Pro5",
     brand: "Industrial Scientific",
     type: "Portable",
-    detectorType: "Multi Gas",
+    category: "Multi Gas",
     gases: ["H2S", "CO", "O2", "LEL", "CO2", "SO2"],
     image: "/img/ventis-pro5.png",
     short: "Flexible multi-gas detector with advanced connectivity and man-down alarms.",
@@ -496,7 +502,7 @@ export const products: Product[] = [
     name: "Ventis MX4",
     brand: "Industrial Scientific",
     type: "Portable",
-    detectorType: "Multi Gas",
+    category: "Multi Gas",
     gases: ["H2S", "CO", "O2", "LEL"],
     image: "/img/ventis-mx4.png",
     short: "Reliable 4-gas monitor for personal safety.",
@@ -520,7 +526,7 @@ export const products: Product[] = [
     name: "MX6 iBrid",
     brand: "Industrial Scientific",
     type: "Portable",
-    detectorType: "Multi Gas",
+    category: "Multi Gas",
     gases: ["H2S", "CO", "O2", "LEL", "VOC", "NH3"],
     image: "/img/mx6-ibrid.png",
     short: "Advanced 6-gas detector with full color display.",
@@ -544,7 +550,7 @@ export const products: Product[] = [
     name: "Tango TX2",
     brand: "Industrial Scientific",
     type: "Portable",
-    detectorType: "Multi Gas",
+    category: "Multi Gas",
     gases: ["H2S", "CO", "O2", "SO2", "NO2"],
     image: "/img/tango-tx2.png",
     short: "Two-gas monitor with individual sensors for enhanced accuracy.",
@@ -570,7 +576,7 @@ export const products: Product[] = [
     name: "Tango TX1",
     brand: "Industrial Scientific",
     type: "Portable",
-    detectorType: "Single Gas",
+    category: "Single Gas",
     gases: ["H2S", "CO", "SO2", "NO2"],
     image: "/img/tango-tx1.png",
     short: "Single-gas monitor utilizing DualSense technology.",
@@ -595,7 +601,7 @@ export const products: Product[] = [
     name: "GasBadge Pro",
     brand: "Industrial Scientific",
     type: "Portable",
-    detectorType: "Single Gas",
+    category: "Single Gas",
     gases: ["H2S", "CO", "O2", "NH3", "Cl2", "ClO2", "HCN", "NO2", "PH3", "SO2"],
     image: "/img/gasbadge-pro.png",
     short: "Interchangeable sensor single-gas monitor.",
@@ -619,7 +625,7 @@ export const products: Product[] = [
     name: "T40 II Rattler",
     brand: "Industrial Scientific",
     type: "Portable",
-    detectorType: "Single Gas",
+    category: "Single Gas",
     gases: ["H2S", "CO"],
     image: "/img/t40-ii-rattler.png",
     short: "Compact, robust, and reliable single-gas monitor.",
@@ -645,7 +651,7 @@ export const products: Product[] = [
     name: "Radius BZ1",
     brand: "Industrial Scientific",
     type: "Portable",
-    detectorType: "Area Monitor",
+    category: "Area Monitor",
     gases: ["H2S", "CO", "O2", "LEL", "NH3", "Cl2", "VOC"],
     image: "/img/radius-bz1.png",
     short: "Rugged area monitor with industry-leading battery life and LENS Wireless.",
@@ -671,7 +677,7 @@ export const products: Product[] = [
     name: "DSX Docking Station",
     brand: "Industrial Scientific",
     type: "Fixed",
-    detectorType: "Fixed System",
+    category: "Fixed System",
     gases: ["Calibration"],
     image: "/img/dsx-docking-station.png",
     short: "Automated maintenance, record keeping, and fleet management.",
@@ -697,7 +703,7 @@ export const products: Product[] = [
     name: "GTD-2000Ex",
     brand: "Gastron",
     type: "Fixed",
-    detectorType: "Fixed System",
+    category: "Fixed System",
     gases: ["Flammable", "LEL"],
     image: "/img/gastron-gtd-2000ex.png",
     short: "Explosion-proof flammable gas detector.",
@@ -721,7 +727,7 @@ export const products: Product[] = [
     name: "GTD-2000Tx",
     brand: "Gastron",
     type: "Fixed",
-    detectorType: "Fixed System",
+    category: "Fixed System",
     gases: ["Toxic", "O2"],
     image: "/img/gastron-gtd-2000tx.png",
     short: "Explosion-proof toxic and oxygen gas detector.",
@@ -745,7 +751,7 @@ export const products: Product[] = [
     name: "GTD-3000Ex",
     brand: "Gastron",
     type: "Fixed",
-    detectorType: "Fixed System",
+    category: "Fixed System",
     gases: ["Flammable", "Toxic", "O2"],
     image: "/img/gastron-gtd-3000ex.png",
     short: "Smart type explosion-proof gas detector with local display.",
@@ -770,7 +776,7 @@ export const products: Product[] = [
     name: "GTD-1000Ex",
     brand: "Gastron",
     type: "Fixed",
-    detectorType: "Fixed System",
+    category: "Fixed System",
     gases: ["Flammable"],
     image: "/img/gastron-gtd-1000ex.png",
     short: "Standard explosion-proof flammable gas detector.",
@@ -794,7 +800,7 @@ export const products: Product[] = [
     name: "GIR-3000",
     brand: "Gastron",
     type: "Fixed",
-    detectorType: "Fixed System",
+    category: "Fixed System",
     gases: ["CO2", "Flammable"],
     image: "/img/gastron-gir-3000.png",
     short: "Infrared gas detector for reliable and long-life detection.",
@@ -820,7 +826,7 @@ export const products: Product[] = [
     name: "G-Finder Multi",
     brand: "Gastron",
     type: "Portable",
-    detectorType: "Multi Gas",
+    category: "Multi Gas",
     gases: ["H2S", "CO", "O2", "LEL"],
     image: "/img/gastron-g-finder-multi.png",
     short: "Compact and lightweight 4-gas portable detector for personal safety.",
@@ -845,7 +851,7 @@ export const products: Product[] = [
     name: "G-Finder Single",
     brand: "Gastron",
     type: "Portable",
-    detectorType: "Single Gas",
+    category: "Single Gas",
     gases: ["H2S", "CO", "O2"],
     image: "/img/gastron-g-finder-single.png",
     short: "Reliable single-gas detector for personal protection.",
@@ -869,7 +875,7 @@ export const products: Product[] = [
     name: "G-Finder Pump",
     brand: "Gastron",
     type: "Portable",
-    detectorType: "Multi Gas",
+    category: "Multi Gas",
     gases: ["Sampling"],
     image: "/img/gastron-g-finder-pump.png",
     short: "Motorized pump module for G-Finder detectors.",
@@ -894,7 +900,7 @@ export const products: Product[] = [
     name: "GTF-1100U",
     brand: "Gastron",
     type: "Fixed",
-    detectorType: "Fixed System",
+    category: "Fixed System",
     gases: ["Flame"],
     image: "/img/gastron-gtf-1100u.png",
     short: "UV/IR flame detector for high-risk areas.",
@@ -918,21 +924,21 @@ export const products: Product[] = [
     name: "ASC-100",
     brand: "Gastron",
     type: "Fixed",
-    detectorType: "Fixed System",
+    category: "Fixed System",
     gases: ["Controller"],
-    image: "/img/gastron-asc-100.png",
+    image: "/img/gastron-asc-100.jpg",
     short: "Alarm and status controller for gas detection systems.",
     features: [
       "Advanced gas status controller",
-      "Multi-channel inputs (up to 12 channels)",
-      "LCD display with touch interface",
-      "RS-485 network communication",
+      "Monitor up to 10 channels, expandable to 20",
+      "10.1-inch touchscreen",
+      "TCP/IP and Modbus communication",
       "Visual and audible alarm indicators",
     ],
     specs: [
-      { label: "Inputs", value: "4-20mA (4 to 12 CH)" },
-      { label: "Outputs", value: "Relay / RS-485" },
-      { label: "Display", value: "Graphic LCD" },
+      { label: "Inputs", value: "4–20 mA (10 channels, expandable to 20)" },
+      { label: "Outputs", value: "Relay / 4–20 mA" },
+      { label: "Display", value: "10.1-inch touchscreen" },
       { label: "Power", value: "110/220V AC" },
     ],
   },
@@ -941,7 +947,7 @@ export const products: Product[] = [
     name: "GTL-200",
     brand: "Gastron",
     type: "Fixed",
-    detectorType: "Fixed System",
+    category: "Fixed System",
     gases: ["Alarm"],
     image: "/img/gastron-gtl-200.png",
     short: "Combined Explosion-Proof Sounder & Beacon for gas and flame detection systems.",
@@ -959,6 +965,52 @@ export const products: Product[] = [
       { label: "Weight", value: "6.2 kg" },
     ],
   },
+  {
+    slug: "eeba",
+    name: "EEBA – Emergency Escape Breathing Apparatus",
+    type: "Breathing Apparatus",
+    category: "EEBA",
+    brand: "",
+    gases: [],
+    image: "/img/eeba.jpg",
+    short: "A portable breathing air supply for emergency evacuation only.",
+    features: ["Compact carrying case", "Escape hood or face mask, depending on the model"],
+    specs: [
+      { label: "Application", value: "Emergency escape only" },
+      { label: "Rated duration", value: "Model dependent" },
+    ],
+  },
+  {
+    slug: "scba",
+    name: "SCBA – Self-Contained Breathing Apparatus",
+    type: "Breathing Apparatus",
+    category: "SCBA",
+    brand: "",
+    gases: [],
+    image: "/img/scba.jpg",
+    short:
+      "A wearable cylinder supplies breathing air without a connection to an external air line.",
+    features: ["Back harness for the air cylinder", "Regulator and full-face mask"],
+    specs: [
+      { label: "Air source", value: "Wearable compressed air cylinder" },
+      { label: "Cylinder capacity", value: "Model dependent" },
+    ],
+  },
+  {
+    slug: "arap",
+    name: "ARAP – Airline Respirator",
+    type: "Breathing Apparatus",
+    category: "ARAP",
+    brand: "",
+    gases: [],
+    image: "/img/ARAP.png",
+    short: "A hose connects the respirator to an external breathing air supply.",
+    features: ["Air supply hose and coupling", "Facepiece connected to an air regulator"],
+    specs: [
+      { label: "Air source", value: "External breathing air supply" },
+      { label: "Hose length", value: "Model dependent" },
+    ],
+  },
 ];
 
 export const projects: Project[] = [
@@ -968,7 +1020,7 @@ export const projects: Project[] = [
     client: "National Oil Operator",
     industry: "Oil & Gas",
     scope: "H2S standby, confined space entry, rescue standby",
-    image: "/img/hero-refinery.jpg",
+    image: "/img/hero-refinery.webp",
     metrics: [
       { label: "Duration", value: "42 days" },
       { label: "Concurrent entries", value: "24 / shift" },
@@ -983,7 +1035,7 @@ export const projects: Project[] = [
     client: "Indonesian Geothermal Producer",
     industry: "Energy",
     scope: "Fixed H2S detection design, commissioning and calibration",
-    image: "/img/h2s-service.jpg",
+    image: "/img/h2s-service.webp",
     metrics: [
       { label: "Detectors deployed", value: "36" },
       { label: "Site uptime", value: "99.97%" },
@@ -998,7 +1050,7 @@ export const projects: Project[] = [
     client: "International Shipping Line",
     industry: "Marine",
     scope: "Gas-free surveys, CSE attendants, portable rental",
-    image: "/img/confined-space.jpg",
+    image: "/img/confined-space.webp",
     metrics: [
       { label: "Vessels served", value: "18" },
       { label: "Detectors on hire", value: "42" },
@@ -1018,7 +1070,7 @@ export const posts: Post[] = [
     date: "2026-05-12",
     author: "SSH HSE Team",
     readMinutes: 6,
-    image: "/img/h2s-service.jpg",
+    image: "/img/h2s-service.webp",
     body: [
       "Hydrogen sulfide is heavier than air, drifts with the wind and reaches lethal concentrations within seconds. A single-shot reading tells you the atmosphere was safe at 10:03; it says nothing about 10:04.",
       "Modern H2S programs run continuous personal monitoring, area monitors with telemetry and site-wide logging. This is how operators demonstrate compliance in an audit — and how they intervene before workers are exposed.",
@@ -1032,7 +1084,7 @@ export const posts: Post[] = [
     date: "2026-03-30",
     author: "SSH Operations",
     readMinutes: 8,
-    image: "/img/confined-space.jpg",
+    image: "/img/confined-space.webp",
     body: [
       "Confined space entry incidents almost never come down to one broken control; they come down to a chain of small omissions. A rigorous checklist stops that chain.",
       "Before entry: classify the space, verify LOTO, ventilate and test the atmosphere. During entry: keep continuous communications with an attendant who stays outside. After entry: log gas readings and reconcile the permit.",

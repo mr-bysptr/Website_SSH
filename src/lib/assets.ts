@@ -1,6 +1,8 @@
+import eeba from "@/assets/eeba-catalog.jpg";
+import scba from "@/assets/scba.jpg";
+import arap from "@/assets/ARAP.png";
 // Menggunakan gambar dari Unsplash sementara karena gambar asli (116KB) terlalu kecil (pecah)
 import heroRefinery from "@/assets/hero-refinery.webp";
-import workerDetector from "@/assets/worker-detector.webp";
 import confinedSpace from "@/assets/confined-space.webp";
 import calibrationLab from "@/assets/calibration-lab.webp";
 import h2sService from "@/assets/h2s-service.webp";
@@ -26,12 +28,11 @@ import gFinderMulti from "@/assets/g-finder-multi.webp";
 import gFinderSingle from "@/assets/g-finder-single.webp";
 import gFinderPump from "@/assets/g-finder-pump-multi.webp";
 import gtf1100u from "@/assets/gtf-1100u.webp";
-import afc100 from "@/assets/afc-100.webp";
+import asc100 from "@/assets/asc-100.jpg";
 import gtl200 from "@/assets/gtl-200.webp";
 
 export const img = {
   hero: heroRefinery,
-  worker: workerDetector,
   confinedSpace,
   calibrationLab,
   h2sService,
@@ -54,17 +55,22 @@ export const img = {
   gFinderSingle,
   gFinderPump,
   gtf1100u,
-  afc100,
+  asc100,
   gtl200,
 } as const;
 
 export function resolveImg(key: string): string {
   const cleaned = key.replace(/^\/img\//, "").replace(/\.(jpg|png|webp)$/, "");
   switch (cleaned) {
+    case "eeba":
+      return eeba;
+    case "scba":
+      return scba;
+    case "ARAP":
+    case "arap":
+      return arap;
     case "hero-refinery":
       return img.hero;
-    case "worker-detector":
-      return img.worker;
     case "confined-space":
       return img.confinedSpace;
     case "calibration-lab":
@@ -129,7 +135,7 @@ export function resolveImg(key: string): string {
     case "gastron-gtf-1100u":
       return img.gtf1100u;
     case "gastron-asc-100":
-      return img.afc100;
+      return img.asc100;
     case "gastron-gtl-200":
       return img.gtl200;
 

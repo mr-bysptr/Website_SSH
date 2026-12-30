@@ -9,20 +9,24 @@ import { products, site, getLocalizedProducts, gasLabel } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/lib/language-context";
 
+const productTypes = Array.from(new Set(products.map((p) => p.type)));
 type CatalogSearch = { brand?: string; type?: string; gas?: string; q?: string };
 const validOption = (value: unknown, options: string[]) =>
   typeof value === "string" && options.includes(value) ? value : undefined;
 export const Route = createFileRoute("/products")({
   validateSearch: (input: Record<string, unknown>): CatalogSearch => ({
-    brand: validOption(
-      input.brand,
-      products.map((p) => p.brand),
-    ),
-    type: validOption(input.type, ["Portable", "Fixed"]),
-    gas: validOption(
-      input.gas,
-      products.flatMap((p) => p.gases),
-    ),
+    brand:
+      input.type === "Breathing Apparatus"
+        ? undefined
+        : validOption(input.brand, products.map((p) => p.brand).filter(Boolean)),
+    type: validOption(input.type, productTypes),
+    gas:
+      input.type === "Breathing Apparatus"
+        ? undefined
+        : validOption(
+            input.gas,
+            products.flatMap((p) => p.gases),
+          ),
     q:
       typeof input.q === "string" || typeof input.q === "number"
         ? String(input.q).slice(0, 80)
@@ -30,11 +34,11 @@ export const Route = createFileRoute("/products")({
   }),
   head: () => ({
     meta: [
-      { title: `Gas Detector Rental & Sales — ${site.name}` },
+      { title: `Gas Detectors & Breathing Apparatus — ${site.name}` },
       {
         name: "description",
         content:
-          "Portable and fixed gas detectors from Industrial Scientific and Gastron. Rent, buy or calibrate through Indonesia's specialist industrial safety partner.",
+          "Explore portable and fixed gas detectors and breathing apparatus including EEBA, SCBA and ARAP.",
       },
       { property: "og:title", content: `Products — ${site.name}` },
     ],
@@ -53,6 +57,9 @@ function ProductsIndex() {
     void navigate({
       search: (previous) => ({
         ...previous,
+        ...(key === "type" && value === "Breathing Apparatus"
+          ? { brand: undefined, gas: undefined }
+          : {}),
         [key]: !value || (key !== "q" && value === "All") ? undefined : value,
       }),
       replace: true,
@@ -62,10 +69,10 @@ function ProductsIndex() {
   const normalize = (text: string) => text.toLowerCase().replace(/[\s-]/g, "");
   const query = normalize(q);
   const brands = useMemo(
-    () => ["All", ...Array.from(new Set(localizedProducts.map((p) => p.brand)))],
+    () => ["All", ...Array.from(new Set(localizedProducts.map((p) => p.brand).filter(Boolean)))],
     [localizedProducts],
   );
-  const types = useMemo(() => ["All", "Portable", "Fixed"], []);
+  const types = ["All", ...productTypes];
   const gases = useMemo(
     () => ["All", ...Array.from(new Set(localizedProducts.flatMap((p) => p.gases)))],
     [localizedProducts],
@@ -75,7 +82,12 @@ function ProductsIndex() {
     () =>
       localizedProducts.filter(
         (p) =>
-          normalize(p.brand + p.name).includes(query) &&
+          normalize(
+            p.brand +
+              p.name +
+              p.type +
+              (p.type === "Breathing Apparatus" ? "alat bantu pernapasan" : ""),
+          ).includes(query) &&
           (brand === "All" || p.brand === brand) &&
           (type === "All" || p.type === type) &&
           (gas === "All" || p.gases.includes(gas)),
@@ -86,14 +98,14 @@ function ProductsIndex() {
   return (
     <>
       <PageHero
-        eyebrow={t("Produk Deteksi", "Products")}
+        eyebrow={t("Produk", "Products")}
         title={t(
-          "Deteksi gas yang dapat Anda sewa, beli, atau kalibrasi.",
-          "Gas detection you can rent, buy or calibrate.",
+          "Detektor gas dan alat bantu pernapasan.",
+          "Gas detectors and breathing apparatus.",
         )}
         description={t(
-          "Katalog detektor portabel dan tetap yang terkurasi — disertai pengiriman kurir, kalibrasi, dan dokumentasi lengkap di seluruh Indonesia.",
-          "A curated portable and fixed detector catalogue — plus courier delivery, calibration and full documentation across Indonesia.",
+          "Jelajahi detektor gas portabel dan tetap serta alat bantu pernapasan EEBA, SCBA, dan ARAP.",
+          "Explore portable and fixed gas detectors alongside EEBA, SCBA and ARAP breathing apparatus.",
         )}
         breadcrumbs={[{ label: t("Produk", "Products") }]}
         image={img.calibrationLab}
@@ -112,32 +124,36 @@ function ProductsIndex() {
                 className="mt-2 block w-full rounded-md border bg-surface p-2 font-normal"
               />
             </label>
-            <FilterGroup
-              label={t("Merek", "Brand")}
-              options={brands}
-              value={brand}
-              onChange={(v) => setFilter("brand", v)}
-            />
+            {type !== "Breathing Apparatus" && (
+              <FilterGroup
+                label={t("Merek", "Brand")}
+                options={brands}
+                value={brand}
+                onChange={(v) => setFilter("brand", v)}
+              />
+            )}
             <FilterGroup
               label={t("Tipe", "Type")}
               options={types}
               value={type}
               onChange={(v) => setFilter("type", v)}
             />
-            <label className="block text-sm font-semibold">
-              {t("Jenis gas atau fungsi", "Gas or function")}
-              <select
-                className="mt-2 block w-full rounded-md border bg-surface p-2 font-normal"
-                value={gas}
-                onChange={(e) => setFilter("gas", e.target.value)}
-              >
-                {gases.map((g) => (
-                  <option key={g} value={g}>
-                    {g === "All" ? t("Semua", "All") : gasLabel(g, language)}
-                  </option>
-                ))}
-              </select>
-            </label>
+            {type !== "Breathing Apparatus" && (
+              <label className="block text-sm font-semibold">
+                {t("Jenis gas atau fungsi", "Gas or function")}
+                <select
+                  className="mt-2 block w-full rounded-md border bg-surface p-2 font-normal"
+                  value={gas}
+                  onChange={(e) => setFilter("gas", e.target.value)}
+                >
+                  {gases.map((g) => (
+                    <option key={g} value={g}>
+                      {g === "All" ? t("Semua", "All") : gasLabel(g, language)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
             <button
               type="button"
               className="text-sm font-semibold text-primary underline disabled:opacity-50"

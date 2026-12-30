@@ -1,7 +1,6 @@
-import logo from "@/assets/Logo_Surya.webp";
 import { productTerm } from "@/lib/product-id";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { CheckCircle2, Printer, MessageSquare } from "lucide-react";
+import { CheckCircle2, MessageSquare } from "lucide-react";
 
 import { CTABanner } from "@/components/site/cta-banner";
 import { InquiryForm } from "@/components/site/inquiry-form";
@@ -9,7 +8,14 @@ import { PageHero, SectionHeading } from "@/components/site/page-hero";
 import { ProductCard } from "@/components/site/product-card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { resolveImg } from "@/lib/assets";
-import { getLocalizedProducts, gasLabel, products, site, buildWhatsAppUrl } from "@/lib/site";
+import {
+  getLocalizedProducts,
+  gasLabel,
+  products,
+  site,
+  productName,
+  buildWhatsAppUrl,
+} from "@/lib/site";
 import { useLanguage } from "@/lib/language-context";
 
 export const Route = createFileRoute("/products/$slug")({
@@ -24,9 +30,9 @@ export const Route = createFileRoute("/products/$slug")({
     const p = loaderData.product;
     return {
       meta: [
-        { title: `${p.brand} ${p.name} — ${site.name}` },
+        { title: `${productName(p)} — ${site.name}` },
         { name: "description", content: p.short },
-        { property: "og:title", content: `${p.brand} ${p.name}` },
+        { property: "og:title", content: `${productName(p)}` },
         { property: "og:description", content: p.short },
         { property: "og:type", content: "product" },
       ],
@@ -36,10 +42,10 @@ export const Route = createFileRoute("/products/$slug")({
           children: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Product",
-            name: `${p.brand} ${p.name}`,
-            brand: { "@type": "Brand", name: p.brand },
+            name: `${productName(p)}`,
+            brand: p.brand ? { "@type": "Brand", name: p.brand } : undefined,
             description: p.short,
-            category: p.detectorType,
+            category: p.category,
           }),
         },
       ],
@@ -70,56 +76,19 @@ function ProductDetail() {
     .filter((p) => p.slug !== product.slug && p.type === product.type)
     .slice(0, 3);
   const message = t(
-    `Halo ${site.name}, saya ingin meminta penawaran untuk ${product.brand} ${product.name}.`,
-    `Hello ${site.name}, I would like a quotation for the ${product.brand} ${product.name}.`,
+    `Halo ${site.name}, saya ingin meminta penawaran untuk ${productName(product)}.`,
+    `Hello ${site.name}, I would like a quotation for the ${productName(product)}.`,
   );
 
   return (
     <>
-      <article className="product-print hidden">
-        <div className="flex items-center justify-between border-b pb-3">
-          <img src={logo} alt={site.name} className="h-12" />
-          <div className="text-right text-sm">
-            {site.name}
-            <br />
-            {site.phone} · {site.email}
-          </div>
-        </div>
-        <div className="my-4 flex items-center gap-5">
-          <img
-            src={resolveImg(product.image)}
-            alt={product.name}
-            className="h-36 w-36 object-contain"
-          />
-          <div>
-            <p>{product.brand}</p>
-            <h2 className="text-2xl font-bold">{product.name}</h2>
-            <p>{product.short}</p>
-          </div>
-        </div>
-        <h3 className="font-bold">{t("Fitur", "Features")}</h3>
-        <ul className="mb-4 list-disc pl-5">
-          {product.features.map((f) => (
-            <li key={f}>{f}</li>
-          ))}
-        </ul>
-        <h3 className="font-bold">{t("Spesifikasi", "Specifications")}</h3>
-        <dl>
-          {product.specs.map(({ label, value }) => (
-            <div key={label} className="grid grid-cols-[35%_1fr] gap-4 border-b py-2">
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
-      </article>
       <PageHero
-        eyebrow={product.brand}
+        eyebrow={product.brand || product.type}
         title={product.name}
         description={product.short}
         breadcrumbs={[
           { label: t("Produk", "Products"), to: "/products" },
-          { label: `${product.brand} ${product.name}` },
+          { label: `${productName(product)}` },
         ]}
       />
 
@@ -129,11 +98,19 @@ function ProductDetail() {
             <div className="aspect-square overflow-hidden rounded-xl bg-white p-8">
               <img
                 src={resolveImg(product.image)}
-                alt={`${product.brand} ${product.name}`}
+                alt={`${productName(product)}`}
                 loading="eager"
                 className="h-full w-full object-contain"
               />
             </div>
+            {product.type === "Breathing Apparatus" && (
+              <p className="mt-3 text-center text-xs text-muted-foreground">
+                {t(
+                  "Model dan spesifikasi dikonfirmasi saat penawaran.",
+                  "Model and specifications are confirmed at quotation.",
+                )}
+              </p>
+            )}
             <div className="mt-4 flex flex-wrap gap-1.5">
               {product.gases.map((g: string) => (
                 <span
@@ -148,16 +125,20 @@ function ProductDetail() {
 
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-primary">
-              {product.brand} ·{" "}
-              {product.type === "Portable" ? t("Portabel", "Portable") : t("Tetap", "Fixed")} ·{" "}
-              {t(productTerm(product.detectorType), product.detectorType)}
+              {product.brand && product.brand + " · "}
+              {product.type === "Breathing Apparatus"
+                ? product.type
+                : product.type === "Portable"
+                  ? t("Portabel", "Portable")
+                  : t("Tetap", "Fixed")}{" "}
+              · {t(productTerm(product.category), product.category)}
             </p>
             <h2 className="mt-2 font-heading text-3xl font-bold text-foreground md:text-4xl">
               {product.name}
             </h2>
             <p className="mt-4 text-base text-muted-foreground">{product.short}</p>
 
-            <div className="mt-6 flex flex-wrap gap-3 print:hidden">
+            <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 to="/contact"
                 search={{ product: product.slug }}
@@ -173,16 +154,9 @@ function ProductDetail() {
               >
                 WhatsApp
               </a>
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="inline-flex h-12 items-center gap-2 rounded-md border border-border px-6 text-sm font-semibold text-foreground hover:bg-muted"
-              >
-                <Printer className="h-4 w-4" /> {t("Cetak Spesifikasi", "Print specifications")}
-              </button>
             </div>
 
-            <div className="mt-8 print:hidden">
+            <div className="mt-8">
               <Tabs defaultValue="features">
                 <TabsList className="mb-4">
                   <TabsTrigger value="features">{t("Fitur", "Features")}</TabsTrigger>
@@ -218,7 +192,7 @@ function ProductDetail() {
       </section>
 
       {related.length > 0 && (
-        <section className="border-t border-border bg-muted/40 py-16 print:hidden">
+        <section className="border-t border-border bg-muted/40 py-16">
           <div className="container-page">
             <SectionHeading
               eyebrow={t("Produk terkait", "Related products")}
@@ -233,7 +207,7 @@ function ProductDetail() {
         </section>
       )}
 
-      <section className="container-page py-16 md:py-24 print:hidden">
+      <section className="container-page py-16 md:py-24">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr]">
           <SectionHeading
             eyebrow={t("Permintaan", "Enquire")}
@@ -250,9 +224,7 @@ function ProductDetail() {
         </div>
       </section>
 
-      <div className="print:hidden">
-        <CTABanner />
-      </div>
+      <CTABanner />
     </>
   );
 }

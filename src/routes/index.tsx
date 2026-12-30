@@ -119,7 +119,7 @@ function Hero() {
               {t("Minta Penawaran", "Request Quotation")} <ArrowRight className="h-4 w-4" />
             </Link>
             <a
-              href={`tel:${site.phone.replace(/\s/g, "")}`}
+              href={site.phoneUrl}
               className="inline-flex h-12 items-center gap-2 rounded-md border border-white/25 bg-white/10 px-6 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
             >
               <Phone className="h-4 w-4" /> {site.phone}

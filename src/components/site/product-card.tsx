@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { resolveImg } from "@/lib/assets";
-import { gasLabel, site, buildWhatsAppUrl, type Product } from "@/lib/site";
+import { gasLabel, site, productName, buildWhatsAppUrl, type Product } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/lib/language-context";
 import {
@@ -31,7 +31,7 @@ export function ProductCard({ product, className }: { product: Product; classNam
             <div className="relative w-full aspect-[4/3] overflow-hidden bg-white p-6">
               <img
                 src={resolveImg(product.image)}
-                alt={`${product.brand} ${product.name}`}
+                alt={`${productName(product)}`}
                 loading="lazy"
                 className={cn(
                   "h-full w-full object-contain transition",
@@ -41,12 +41,16 @@ export function ProductCard({ product, className }: { product: Product; classNam
                 )}
               />
               <span className="absolute left-3 top-3 rounded-full bg-secondary px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-secondary-foreground">
-                {product.type === "Portable" ? t("Portabel", "Portable") : t("Tetap", "Fixed")}
+                {product.type === "Breathing Apparatus"
+                  ? product.category
+                  : product.type === "Portable"
+                    ? t("Portabel", "Portable")
+                    : t("Tetap", "Fixed")}
               </span>
             </div>
             <div className="flex flex-1 flex-col gap-2 p-5">
               <p className="text-[11px] font-semibold uppercase tracking-widest text-primary">
-                {product.brand}
+                {product.brand || product.type}
               </p>
               <h3 className="font-heading text-base font-bold text-foreground">{product.name}</h3>
               <p className="line-clamp-2 text-sm text-muted-foreground">{product.short}</p>
@@ -82,7 +86,7 @@ export function ProductCard({ product, className }: { product: Product; classNam
             <div className="bg-white p-8 border-b md:border-b-0 md:border-r border-border flex items-center justify-center min-h-[200px] md:min-h-[300px]">
               <img
                 src={resolveImg(product.image)}
-                alt={`${product.brand} ${product.name}`}
+                alt={`${productName(product)}`}
                 className="h-48 md:h-64 w-full object-contain"
               />
             </div>
@@ -91,12 +95,20 @@ export function ProductCard({ product, className }: { product: Product; classNam
             <div className="min-w-0 p-6 flex flex-col break-words">
               <DialogHeader className="text-left space-y-1">
                 <p className="text-[11px] font-semibold uppercase tracking-widest text-primary">
-                  {product.brand}
+                  {product.brand || product.type}
                 </p>
                 <h3 className="font-heading text-2xl font-bold text-foreground">{product.name}</h3>
               </DialogHeader>
               <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{product.short}</p>
 
+              {product.type === "Breathing Apparatus" && (
+                <p className="mt-3 text-center text-xs text-muted-foreground">
+                  {t(
+                    "Model dan spesifikasi dikonfirmasi saat penawaran.",
+                    "Model and specifications are confirmed at quotation.",
+                  )}
+                </p>
+              )}
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {product.gases.map((g) => (
                   <span
@@ -155,8 +167,8 @@ export function ProductCard({ product, className }: { product: Product; classNam
                 <a
                   href={buildWhatsAppUrl(
                     t(
-                      `Halo ${site.name}, saya ingin meminta penawaran untuk ${product.brand} ${product.name}.`,
-                      `Hello ${site.name}, I would like a quotation for the ${product.brand} ${product.name}.`,
+                      `Halo ${site.name}, saya ingin meminta penawaran untuk ${productName(product)}.`,
+                      `Hello ${site.name}, I would like a quotation for the ${productName(product)}.`,
                     ),
                   )}
                   target="_blank"

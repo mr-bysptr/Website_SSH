@@ -1,4 +1,16 @@
 export const productText: Record<string, { short: string; features: string[] }> = {
+  eeba: {
+    short: "Alat bantu pernapasan portabel khusus untuk evakuasi darurat.",
+    features: ["Tas pembawa ringkas", "Tudung evakuasi atau masker, tergantung model"],
+  },
+  scba: {
+    short: "Tabung yang dibawa pengguna memasok udara pernapasan tanpa selang ke sumber eksternal.",
+    features: ["Tali pengikat tabung di punggung", "Regulator dan masker wajah penuh"],
+  },
+  arap: {
+    short: "Respirator yang terhubung ke sumber udara pernapasan eksternal melalui selang.",
+    features: ["Selang suplai udara dan konektor", "Masker yang terhubung ke regulator udara"],
+  },
   "ventis-pro5": {
     short: "Detektor multigas dengan pilihan koneksi dan alarm saat pengguna terjatuh.",
     features: [
@@ -185,9 +197,9 @@ export const productText: Record<string, { short: string; features: string[] }> 
     short: "Pengendali alarm dan status untuk sistem deteksi gas.",
     features: [
       "Pengendali status gas dengan fitur lanjutan",
-      "Masukan multikanal hingga 12 kanal",
-      "Layar sentuh LCD",
-      "Komunikasi jaringan RS-485",
+      "Memantau hingga 10 kanal, dapat diperluas menjadi 20",
+      "Layar sentuh 10,1 inci",
+      "Komunikasi TCP/IP dan Modbus",
       "Indikator alarm cahaya dan suara",
     ],
   },
@@ -202,6 +214,15 @@ export const productText: Record<string, { short: string; features: string[] }> 
   },
 };
 const terms: Record<string, string> = {
+  Application: "Penggunaan",
+  "Emergency escape only": "Khusus evakuasi darurat",
+  "Rated duration": "Durasi nominal",
+  "Model dependent": "Tergantung model",
+  "Air source": "Sumber udara",
+  "Wearable compressed air cylinder": "Tabung udara bertekanan yang dibawa pengguna",
+  "Cylinder capacity": "Kapasitas tabung",
+  "External breathing air supply": "Suplai udara pernapasan eksternal",
+  "Hose length": "Panjang selang",
   "Single Gas": "Gas tunggal",
   "Multi Gas": "Multigas",
   "Area Monitor": "Pemantau area",
@@ -283,7 +304,9 @@ const terms: Record<string, string> = {
   "Up to 30m": "Hingga 30 m",
   "< 5 sec": "< 5 detik",
   "4-20mA / Relays": "4–20 mA / relai",
-  "4-20mA (4 to 12 CH)": "4–20 mA (4 hingga 12 kanal)",
+  "4–20 mA (10 channels, expandable to 20)": "4–20 mA (10 kanal, dapat diperluas menjadi 20)",
+  "10.1-inch touchscreen": "Layar sentuh 10,1 inci",
+  "Relay / 4–20 mA": "Relai / 4–20 mA",
   "Relay / RS-485": "Relai / RS-485",
   "Graphic LCD": "LCD grafis",
   "LED (Red, Green, Yellow, Blue)": "LED (merah, hijau, kuning, biru)",

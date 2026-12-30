@@ -68,7 +68,7 @@ export function SiteHeader() {
           </div>
           <div className="flex items-center gap-4">
             <a
-              href={`tel:${site.phone.replace(/\s/g, "")}`}
+              href={site.phoneUrl}
               className="flex items-center gap-1.5 hover:text-primary-foreground"
             >
               <Phone className="h-3 w-3" /> {site.phone}

@@ -1,5 +1,5 @@
 import { useLocation } from "@tanstack/react-router";
-import { products, site, buildWhatsAppUrl } from "./site";
+import { products, site, productName, buildWhatsAppUrl } from "./site";
 import { useLanguage } from "./language-context";
 
 export function useQuotation() {
@@ -13,8 +13,8 @@ export function useQuotation() {
   const product = products.find((p) => p.slug === slug);
   const message = product
     ? t(
-        `Halo ${site.name}, saya ingin meminta penawaran untuk ${product.brand} ${product.name}.`,
-        `Hello ${site.name}, I would like a quotation for the ${product.brand} ${product.name}.`,
+        `Halo ${site.name}, saya ingin meminta penawaran untuk ${productName(product)}.`,
+        `Hello ${site.name}, I would like a quotation for the ${productName(product)}.`,
       )
     : t(
         "Halo Surya Segara, saya ingin minta penawaran.",

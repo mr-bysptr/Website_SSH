@@ -5,7 +5,14 @@ import { useForm } from "react-hook-form";
 
 import { z } from "zod";
 
-import { type Product, getLocalizedServices, buildWhatsAppUrl, services, site } from "@/lib/site";
+import {
+  type Product,
+  getLocalizedServices,
+  productName,
+  buildWhatsAppUrl,
+  services,
+  site,
+} from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -76,7 +83,7 @@ export function InquiryForm({
   defaultService,
   className,
 }: {
-  product?: Pick<Product, "slug" | "brand" | "name">;
+  product?: Pick<Product, "slug" | "brand" | "name" | "type">;
   defaultService?: string;
   className?: string;
 }) {
@@ -105,6 +112,7 @@ export function InquiryForm({
     ),
   };
   const serviceOptions = [
+    ["Breathing Apparatus", t("Alat Bantu Pernapasan", "Breathing Apparatus")],
     ...services.map((s) => [s.title, serviceLabels.get(s.slug) ?? s.title]),
     ["Rental Gas Detector", t("Sewa Detektor Gas", "Rental Gas Detector")],
     ["Retail Gas Detector", t("Jual Detektor Gas", "Retail Gas Detector")],
@@ -117,7 +125,12 @@ export function InquiryForm({
       : defaultService
         ? "service:" + defaultService
         : "general");
-  const productSlug = product?.slug;
+  const productService =
+    product?.type === "Breathing Apparatus"
+      ? "Breathing Apparatus"
+      : product
+        ? "Retail Gas Detector"
+        : "";
   const empty = useMemo(
     () => ({
       name: "",
@@ -125,10 +138,10 @@ export function InquiryForm({
       role: "",
       email: "",
       phone: "",
-      service: defaultService ?? (productSlug ? "Retail Gas Detector" : ""),
+      service: defaultService ?? productService,
       message: "",
     }),
-    [defaultService, productSlug],
+    [defaultService, productService],
   );
   const {
     register,
@@ -141,7 +154,13 @@ export function InquiryForm({
     defaultValues: empty,
   });
   useEffect(() => {
-    reset(loadDraft(draftKey) ?? empty);
+    const draft = loadDraft(draftKey);
+    // Older drafts defaulted every product to gas detector sales.
+    if (empty.service === "Breathing Apparatus" && draft?.service === "Retail Gas Detector") {
+      reset({ ...draft, service: empty.service });
+    } else {
+      reset(draft ?? empty);
+    }
     setRetryUrl("");
     const subscription = watch((values, { name }) => {
       if (!name) return;
@@ -166,7 +185,7 @@ export function InquiryForm({
     const message = [
       `${t("Permintaan penawaran baru", "New quotation request")} — ${site.name}`,
       ``,
-      product ? `${t("Produk", "Product")}: ${product.brand} ${product.name}` : null,
+      product ? `${t("Produk", "Product")}: ${productName(product)}` : null,
       `${t("Nama", "Name")}: ${data.name}`,
       `${t("Perusahaan", "Company")}: ${data.company}`,
       data.role ? `${t("Jabatan", "Role")}: ${data.role}` : null,
@@ -197,10 +216,7 @@ export function InquiryForm({
     >
       {product && (
         <p className="mb-5 rounded-md bg-muted p-3 text-sm">
-          {t("Produk", "Product")} ·{" "}
-          <strong>
-            {product.brand} {product.name}
-          </strong>
+          {t("Produk", "Product")} · <strong>{productName(product)}</strong>
         </p>
       )}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
